@@ -4,7 +4,9 @@ import fs from "node:fs";
 
 export default function (eleventyConfig) {
   // Images are stored in the repo as base64 text (*.b64) and rebuilt here before each build.
-  for (const f of fs.readdirSync("src/assets/img").filter(f => f.endsWith(".b64"))) {
+  const imgDir = "src/assets/img";
+  if (!fs.existsSync(imgDir)) fs.mkdirSync(imgDir, { recursive: true });
+  for (const f of fs.readdirSync(imgDir).filter(f => f.endsWith(".b64"))) {
     fs.writeFileSync(`src/assets/img/${f.slice(0, -4)}`, Buffer.from(fs.readFileSync(`src/assets/img/${f}`, "utf8").trim(), "base64"));
   }
   const settings = JSON.parse(fs.readFileSync("src/_data/settings.json", "utf8"));

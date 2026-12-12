@@ -1,0 +1,6 @@
+node_modules/
+_site/
+.DS_Store
+# rebuilt from *.b64 at build time
+src/assets/img/badge.webp
+src/assets/img/favicon.png

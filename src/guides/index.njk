@@ -1,0 +1,20 @@
+---
+title: "Free guides for DFW rental investors"
+summary: "One-page guides you can download and keep, each built from an Investor Radar video and article."
+permalink: /guides/
+layout: layouts/base.njk
+---
+{%- set guides = collections.guides | listed -%}
+<div class="page-head"><div class="wrap"><h1>Free guides</h1><p>{{ summary }}</p></div></div>
+<div class="band"><div class="wrap">
+  {%- if guides.length %}
+  <div class="posts">
+  {%- for g in guides %}
+    <a class="post" href="{{ g.url }}">
+      <div class="thumb">{% if g.data.image %}<img src="{{ g.data.image }}" alt="{{ g.data.image_alt or '' }}" loading="lazy">{% else %}Free guide{% endif %}</div>
+      <div class="in">{% if settings.site.draft and g.data.compliance_status != "approved" %}<span class="chip draft">Not yet approved</span>{% endif %}<h2>{{ g.data.title }}</h2><p>{{ g.data.summary }}</p></div>
+    </a>
+  {%- endfor %}
+  </div>
+  {%- else %}<p>Guides are on the way.</p>{% endif %}
+</div></div>

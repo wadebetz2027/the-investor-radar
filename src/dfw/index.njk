@@ -1,0 +1,52 @@
+---
+title: "DFW rental deals and DSCR tools"
+summary: "Rental deals across Dallas, Collin, Tarrant and Denton counties, matched to your buy box and screened for DSCR and cash flow. Free."
+permalink: /dfw/
+layout: layouts/base.njk
+marketKey: dfw
+---
+{%- set M = settings.markets[marketKey] -%}
+{%- set posts = collections.posts | listed -%}
+<div class="page-head"><div class="wrap">
+  <span class="chip">Market</span>
+  <h1 style="margin-top:10px">{{ M.label }}</h1>
+  <p>{{ summary }}</p>
+  <p style="margin-top:16px"><a class="btn" href="/?market={{ marketKey }}&src={{ marketKey }}-page#buy-box" style="background:var(--lg);border-color:var(--lg);color:#000">Start my {{ M.short }} buy box</a></p>
+  {%- if settings.site.draft %}<span class="note">Market page template: every market gets one at /{key}/, built from the settings file. Phase 2 adds /dfw/{city} and /dfw/zip/{zip} pages and a market snapshot (median rent, share meeting DSCR 1.00), once data rights are confirmed in writing. [PENDING – Madison: market copy]</span>{% endif %}
+</div></div>
+
+<div class="band"><div class="wrap">
+  <h2 style="margin-top:0">Where we look</h2>
+  <div class="posts">
+    <div class="tile" style="margin:0"><h3 style="margin-top:0">Counties</h3><p style="margin:0">{{ M.counties | join(" · ") }}</p></div>
+    <div class="tile" style="margin:0"><h3 style="margin-top:0">Cities</h3><p style="margin:0">{{ M.cities | join(" · ") }}</p></div>
+  </div>
+
+  <h2>What you get</h2>
+  <ul>
+    <li>Deals matched to your {{ M.short }} buy box: markets, price, property type, bedrooms and strategy</li>
+    <li>DSCR figured the way lenders figure it, plus estimated cash flow, with every figure marked as an estimate</li>
+    <li>A weekly Investor Radar email, if you ask for it</li>
+    <li>Help with financing from {{ settings.lo.teamName }}, if you ask for it</li>
+  </ul>
+  {%- if settings.site.draft %}<span class="note">No condition or turnkey claims until Wade confirms the condition-screening vendor. [PENDING – Wade]</span>{% endif %}
+
+  <div class="tile" style="background:var(--dg);color:#fff;border:0">
+    <h2 style="margin-top:0;color:#fff;font-size:22px">Run the numbers on a {{ M.short }} rental</h2>
+    <p>Payment, DSCR the lender way, and the most the rent can carry at DSCR 1.00. No sign-up needed.</p>
+    <a class="btn" href="/#dscr" style="background:var(--lg);border-color:var(--lg);color:#000">Open the DSCR calculator</a>
+  </div>
+
+  {%- set mposts = [] %}{% for p in posts %}{% if p.data.market == marketKey or p.data.market == "general" %}{% set mposts = (mposts.push(p), mposts) %}{% endif %}{% endfor %}
+  {%- if mposts.length %}
+  <h2>Learn</h2>
+  <div class="posts">
+  {%- for p in mposts.slice(0, 3) %}
+    <a class="post" href="{{ p.url }}"><div class="in">{% if p.data.category %}<span class="chip">{{ p.data.category }}</span>{% endif %}<h3>{{ p.data.title }}</h3><p>{{ p.data.summary or p.data.answer }}</p></div></a>
+  {%- endfor %}
+  </div>
+  <p><a href="/learn/">All articles</a></p>
+  {%- endif %}
+
+  <p style="margin-top:24px"><a class="btn" href="/?market={{ marketKey }}&src={{ marketKey }}-page#buy-box">Start my {{ M.short }} buy box</a></p>
+</div></div>
