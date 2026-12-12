@@ -1,0 +1,50 @@
+{%- set S = settings.site -%}{%- set LO = settings.lo -%}
+<footer class="site">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="powered"><img src="/assets/img/badge.webp" alt="" width="56" height="56">
+          <div><b>{{ S.name }}</b>, powered by {{ S.poweredBy.company }}, NMLS #{{ S.poweredBy.nmls }}{% if S.draft %} <span class="pend">{{ S.poweredByPending }}</span>{% endif %}</div></div>
+        <div class="lo">
+          <div class="shot" role="img" aria-label="{{ LO.fullName }}">{% if LO.headshot %}<img src="{{ LO.headshot }}" alt="">{% else %}HEADSHOT PENDING{% endif %}</div>
+          <div><b style="font:700 17px Poppins,sans-serif">{{ LO.fullName }}</b><br>{{ LO.title }}, NMLS #{{ LO.nmls }}{% if S.draft %} <span class="pend">{{ LO.titlePending }}</span>{% endif %}<br>
+          {{ S.phone }}<br>
+          Email: {% if S.email %}{{ S.email }}{% else %}<span class="pend">{{ S.emailPending }}</span>{% endif %}<br>
+          {% if LO.schedulingUrl %}<a href="{{ LO.schedulingUrl }}">Book a call</a>{% else %}<span class="pend">[PENDING – Wade: scheduling link]</span>{% endif %}</div>
+        </div>
+        <p style="margin:10px 0 4px">Corporate: {{ S.corporateAddress }}</p>
+        <p style="margin:0">Local office: {{ S.localOffice.address }}{% if S.draft %} <span class="pend">{{ S.localOffice.pending }}</span>{% endif %}</p>
+      </div>
+      <div>
+        <h2>Licensing</h2>
+        <ul>
+          <li>{{ S.poweredBy.company }}, NMLS #{{ S.poweredBy.nmls }}</li>
+          <li>{{ LO.fullName }}, NMLS #{{ LO.nmls }}</li>
+          <li>{{ LO.licensedLine }} <a href="{{ LO.consumerAccessUrl }}" rel="noopener">See current states at NMLS Consumer Access</a></li>
+          <li><a href="{{ LO.consumerAccessUrl }}" rel="noopener">www.nmlsconsumeraccess.org</a></li>
+          <li class="eho"><svg width="40" height="40" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3 2 12h3v13h18V12h3z" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 15h10M9 19h10" stroke="#fff" stroke-width="2"/></svg>
+            <span><b>Equal Housing Opportunity</b> <span class="pend">[PENDING – Nicole: official logo file and statement text]</span></span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="/#more">Licensing and disclosures</a></li>
+          <li><a href="/#more">Privacy policy</a></li>
+          <li><a href="/#more">Terms</a></li>
+          <li><a href="/#more">Text message policy</a></li>
+          <li><a href="/#more">About</a></li>
+          <li><a href="/#dscr">Calculators</a></li>
+          <li><a href="/learn/">Learn</a></li>
+          <li><a href="/guides/">Guides</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p>{{ S.notLender }} Loans are offered by {{ LO.fullName }}, NMLS #{{ LO.nmls }}, at {{ S.poweredBy.company }}, NMLS #{{ S.poweredBy.nmls }}. <span class="pend">[PENDING – Nicole: "not a lender" and attribution wording]</span></p>
+      <p>This site is for information only and is not a commitment to lend. Loans are subject to credit approval. Information is subject to change. Calculator results are estimates only, not a loan offer. {{ S.poweredBy.company }} is not affiliated with or acting on behalf of HUD, FHA, VA or USDA. <span class="pend">[PENDING – Nicole: exact disclaimer wording, matched to the winningwithwade.com footer]</span></p>
+      <div class="sml"><b>Texas consumer complaint notice (SML)</b><br><span class="pend">[PENDING – Nicole: exact Texas Department of Savings and Mortgage Lending complaint notice, as on the winningwithwade.com footer. Shown on every page.]</span></div>
+      <p>© {{ year }} {{ S.name }}.</p>
+    </div>
+  </div>
+</footer>

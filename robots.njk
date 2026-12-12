@@ -1,0 +1,13 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+{%- if settings.site.draft -%}
+# DRAFT: blocked until Nicole Tindall (Mpire compliance) signs off
+User-agent: *
+Disallow: /
+{%- else -%}
+User-agent: *
+Disallow: /admin/
+Sitemap: {{ "/sitemap.xml" | absUrl }}
+{%- endif %}

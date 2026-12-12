@@ -1,0 +1,18 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ settings.site.name }}
+
+> {{ settings.site.description }} Financing questions are answered by {{ settings.lo.fullName }}, {{ settings.lo.title }}, NMLS #{{ settings.lo.nmls }}, at {{ settings.site.poweredBy.company }}, NMLS #{{ settings.site.poweredBy.nmls }}. {{ settings.site.notLender }} All figures on this site are estimates, not loan offers.
+
+## Tools
+- [DSCR loan calculator]({{ "/#dscr" | absUrl }}): payment (PITIA), DSCR the lender way (rent ÷ PITIA), max loan at DSCR 1.00
+- [Buy box sign-up]({{ "/#buy-box" | absUrl }}): get DFW deals matched to your criteria
+
+## Articles
+{% for p in collections.posts | listed %}{% if not p.data.noindex %}- [{{ p.data.title | safe }}]({{ p.url | absUrl }}): {{ (p.data.answer or p.data.summary) | safe }}
+{% endif %}{% endfor %}
+## Guides
+{% for g in collections.guides | listed %}- [{{ g.data.title | safe }}]({{ g.url | absUrl }}): {{ g.data.summary | safe }}
+{% endfor %}

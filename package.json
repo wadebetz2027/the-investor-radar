@@ -1,0 +1,14 @@
+{
+  "name": "the-investor-radar",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "cms": "npx decap-server@3.12.0"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  },
+  "engines": { "node": ">=20" }
+}

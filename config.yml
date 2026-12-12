@@ -1,0 +1,108 @@
+# The Investor Radar content manager (Decap CMS).
+# Editors (Madison and others) can ONLY add and edit Articles and Guides.
+# Pages, design, settings, footer and compliance text are code and are not editable here.
+
+backend:
+  name: turbo-github                # Decap Turbo: editors sign in with a Turbo account, no GitHub account needed
+  turbo_site_id: PENDING-TURBO-SITE-ID   # [PENDING – Emily: paste the site ID from the Turbo dashboard Overview tab]
+  branch: main
+
+# For testing on your own computer only: run `npm run cms` and `npm start`, then open http://localhost:8080/admin/
+local_backend: true
+
+site_url: https://theinvestorradar.com
+display_url: https://theinvestorradar.com
+logo_url: /assets/img/badge.webp
+
+media_folder: "src/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: posts
+    label: Articles
+    label_singular: Article
+    description: "Articles for /learn. Every article opens with a one-paragraph direct answer. No rates, APRs, guarantees or timing promises. New articles start as Draft; set Ready for Nicole when done."
+    folder: "src/learn/posts"
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    preview_path: "learn/{{slug}}"
+    summary: "{{title}} · {{compliance_status}}"
+    sortable_fields: [date, title, compliance_status]
+    view_filters:
+      - { label: "Draft", field: compliance_status, pattern: "draft" }
+      - { label: "Ready for Nicole", field: compliance_status, pattern: "ready_for_review" }
+      - { label: "Approved", field: compliance_status, pattern: "approved" }
+    fields:
+      - { label: "Title", name: title, widget: string, hint: "Phrase it as the question an investor would ask, e.g. 'How do DSCR lenders figure rent?'" }
+      - { label: "Direct answer (first paragraph)", name: answer, widget: text, hint: "2 to 4 sentences that fully answer the title on their own. Search engines and AI tools quote this." }
+      - { label: "Card summary", name: summary, widget: text, hint: "One sentence shown on the /learn list. Keep under 160 characters." }
+      - { label: "Category", name: category, widget: select, options: ["DSCR basics", "Buying rentals", "Financing", "BRRRR", "Short-term rentals", "DFW market notes"] }
+      - { label: "Market", name: market, widget: select, options: [{ label: "Dallas-Fort Worth", value: dfw }, { label: "General (any market)", value: general }], default: dfw }
+      - { label: "Publish date", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}" }
+      - { label: "Last updated", name: updated, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, required: false, hint: "Set when you make a real content change." }
+      - label: "Key takeaways"
+        name: key_takeaways
+        widget: list
+        required: false
+        max: 5
+        hint: "3 to 5 short bullet points."
+        field: { label: Takeaway, name: takeaway, widget: string }
+      - { label: "Article body", name: body, widget: richtext, hint: "Give every number a source and an as-of date. No MLS photos or listing descriptions." }
+      - { label: "YouTube link", name: video_url, widget: string, required: false, hint: "Paste the Investor Radar YouTube link for this article." }
+      - { label: "Video title", name: video_title, widget: string, required: false }
+      - { label: "Video upload date", name: video_upload_date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, required: false, hint: "Needed for the video to show in search results." }
+      - { label: "Related calculator", name: related_calculator, widget: select, options: [{ label: "DSCR loan calculator", value: dscr }, { label: "Rental cash flow calculator", value: rental-cash-flow }, { label: "None", value: none }], default: dscr }
+      - { label: "Free guide for this article", name: guide, widget: relation, collection: guides, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false }
+      - label: "FAQ"
+        name: faq
+        widget: list
+        required: false
+        hint: "2 to 4 real questions investors ask. Shown on the page and marked up for search."
+        fields:
+          - { label: Question, name: question, widget: string }
+          - { label: Answer, name: answer, widget: text }
+      - label: "Sources"
+        name: sources
+        widget: list
+        required: false
+        hint: "Every figure needs a source and an as-of date, e.g. 'HUD FY2027 Small Area FMR'."
+        fields:
+          - { label: "Source name", name: title, widget: string }
+          - { label: "Link", name: url, widget: string, required: false }
+          - { label: "As of", name: as_of, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { label: "Thumbnail image", name: image, widget: image, required: false, hint: "Your own or licensed images only. Leave blank to use the YouTube thumbnail." }
+      - { label: "Thumbnail description (alt text)", name: image_alt, widget: string, required: false }
+      - { label: "The question this answers (search)", name: focus_question, widget: string, required: false, hint: "How an investor would type it into Google or ask an AI tool." }
+      - { label: "SEO title", name: seo_title, widget: string, required: false, hint: "Optional. Under 60 characters. Defaults to the title." }
+      - { label: "SEO description", name: meta_description, widget: text, required: false, hint: "Optional. 140 to 160 characters. Defaults to the direct answer." }
+      - { label: "Social share image", name: og_image, widget: image, required: false }
+      - { label: "Canonical URL", name: canonical_url, widget: string, required: false, hint: "Only if this article was first published elsewhere. Leave blank otherwise." }
+      - { label: "Hide from search engines", name: noindex, widget: boolean, default: false, required: false }
+      - { label: "Compliance status", name: compliance_status, widget: select, default: draft, options: [{ label: "Draft", value: draft }, { label: "Ready for Nicole", value: ready_for_review }, { label: "Approved by Nicole", value: approved }], hint: "Only set 'Approved by Nicole' once Nicole has signed off in writing. Only approved articles go live." }
+      - { label: "Approved by", name: approved_by, widget: string, required: false }
+      - { label: "Approval date", name: approved_date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { label: "Author", name: author, widget: hidden, default: lo-wade }
+
+  - name: guides
+    label: Guides
+    label_singular: Guide
+    description: "One-page downloadable guides. Each has its own page at /guides/ and can be attached to articles."
+    folder: "src/guides/items"
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    preview_path: "guides/{{slug}}"
+    summary: "{{title}} · {{compliance_status}}"
+    fields:
+      - { label: "Title", name: title, widget: string }
+      - { label: "Summary", name: summary, widget: text, hint: "One or two sentences on what the guide covers." }
+      - { label: "Date", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}" }
+      - { label: "Guide PDF", name: pdf, widget: file, required: false, hint: "Sent by email from Kit after someone asks for it. Not linked publicly." }
+      - { label: "Cover image", name: image, widget: image, required: false }
+      - { label: "Cover description (alt text)", name: image_alt, widget: string, required: false }
+      - { label: "What's inside", name: body, widget: richtext, required: false }
+      - { label: "Compliance status", name: compliance_status, widget: select, default: draft, options: [{ label: "Draft", value: draft }, { label: "Ready for Nicole", value: ready_for_review }, { label: "Approved by Nicole", value: approved }] }
+      - { label: "Approval date", name: approved_date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, required: false }

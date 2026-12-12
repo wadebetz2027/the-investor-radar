@@ -1,0 +1,54 @@
+{
+  "_readme": "ONE settings file for the whole site. Pages, footers, articles and the home page script all read from here. Never hard-code the LO's name or the county list in templates.",
+  "site": {
+    "name": "The Investor Radar",
+    "domain": "theinvestorradar.com",
+    "url": "https://theinvestorradar.com",
+    "siteTag": "investor-radar",
+    "draft": true,
+    "_draft_note": "Keep true until Nicole Tindall signs off. true = draft banner, noindex on every page, robots.txt blocks all crawlers.",
+    "description": "Free DSCR and rental calculators, a weekly DFW deal brief and buy box matching for real estate investors.",
+    "poweredBy": { "company": "Mpire Financial Group LLC", "nmls": "2108504" },
+    "poweredByPending": "[PENDING – Nicole: is this enough for the site name, or is a DBA needed?]",
+    "corporateAddress": "189 S Orange Ave, Suites 2030, 2050 and 2070, Orlando, FL 32801",
+    "localOffice": { "address": "4514 Cole Ave., Suite 600, Dallas, TX 75205", "pending": "[PENDING – Nicole: show only if this branch is licensed]" },
+    "phone": "(469) 906-2522",
+    "email": null,
+    "emailPending": "[PENDING – Wade: Team@WinningWithWade.com or a Radar address?]",
+    "notLender": "The Investor Radar is not a lender."
+  },
+  "lo": {
+    "id": "lo-wade",
+    "firstName": "Wade",
+    "fullName": "Wade Betz",
+    "title": "Senior Loan Officer and Chief Strategy Officer",
+    "titlePending": "[PENDING – Nicole: title confirmation]",
+    "nmls": "280613",
+    "company": "Mpire Financial Group LLC",
+    "companyNmls": "2108504",
+    "licensedLine": "Licensed in 34 states.",
+    "consumerAccessUrl": "https://www.nmlsconsumeraccess.org/",
+    "headshot": null,
+    "bio": null,
+    "email": null,
+    "phone": "(469) 906-2522",
+    "schedulingUrl": null,
+    "markets": ["dfw"]
+  },
+  "markets": {
+    "dfw": {
+      "label": "Dallas-Fort Worth",
+      "state": "TX",
+      "counties": ["Dallas County", "Collin County", "Tarrant County", "Denton County"],
+      "cities": ["Dallas", "Fort Worth", "Arlington", "Plano", "Irving", "Garland", "Frisco", "McKinney", "Grand Prairie", "Mesquite", "Carrollton", "Denton", "Lewisville", "Richardson", "Allen"],
+      "priceRange": { "min": null, "max": null }
+    }
+  },
+  "exitPartnerCalcUrl": null,
+  "consent": {
+    "guide": "[PENDING – Nicole] Yes, email me this guide.",
+    "weekly": "[PENDING – Nicole] Yes, send me the weekly Investor Radar email."
+  },
+  "promise": "Your buy box is never sold, rented or shared with wholesalers, agents or other lenders.",
+  "complianceWatchWords": ["APR", "as low as", "interest rate of", "rates from", "rates starting", "guarantee", "guaranteed", "pre-approved", "approval in", "close in", "referral fee", "no credit check", "lowest rate", "best rate"]
+}

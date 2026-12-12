@@ -1,0 +1,69 @@
+---
+layout: layouts/base.njk
+ogType: article
+---
+{%- set S = settings.site -%}{%- set LO = settings.lo -%}
+{%- set pageUrl = page.url | absUrl -%}
+{%- set flags = (title + " " + (answer or "") + " " + content + " " + (faq | dump)) | complianceFlags -%}
+{%- set yt = video_url | youtubeId -%}
+{%- set g = collections.guides | findBySlug(guide) if guide else null -%}
+<div class="wrap art">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/learn/">Learn</a>{% if category %} › {{ category }}{% endif %}</nav>
+  {%- if S.draft %}
+  <span class="chip {{ 'ok' if compliance_status == 'approved' else 'draft' }}">Compliance: {{ {"draft":"Draft","ready_for_review":"Ready for Nicole","approved":"Approved by Nicole"}[compliance_status] or "Draft" }}{% if approved_date %} · {{ approved_date | isoDate }}{% endif %}</span>
+  {%- if flags.length %}
+  <div class="flags" role="note"><b>Compliance check (draft only):</b> this article mentions {{ flags | join(", ") }}. No rates, APRs, guarantees or timing promises without Nicole's approval.</div>
+  {%- endif %}
+  {%- endif %}
+  <h1>{{ title }}</h1>
+  {%- if answer %}<p class="answer">{{ answer }}</p>{% endif %}
+
+  <div class="author">
+    <div class="shot" role="img" aria-label="{{ LO.fullName }}">{% if LO.headshot %}<img src="{{ LO.headshot }}" alt="">{% else %}HEADSHOT PENDING{% endif %}</div>
+    <div><b>{{ LO.fullName }}</b>, {{ LO.title }}, NMLS #{{ LO.nmls }}<br>
+    <span class="meta">Published {{ date | niceDate }}{% if updated %} · Updated {{ updated | niceDate }}{% endif %} · {{ content | readingTime }} min read · <a href="/#more">About {{ LO.firstName }}</a></span></div>
+  </div>
+
+  {%- if key_takeaways and key_takeaways.length %}
+  <aside class="takeaways"><h2>Key takeaways</h2><ul>{% for k in key_takeaways %}<li>{{ k }}</li>{% endfor %}</ul></aside>
+  {%- endif %}
+
+  {%- if yt %}
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ yt }}" title="{{ video_title or title }}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+  {%- elif S.draft %}
+  <div class="video">Video slot: add the YouTube link in the CMS</div>
+  {%- endif %}
+
+  <div class="body">{{ content | safe }}</div>
+
+  {%- if related_calculator and related_calculator != "none" %}
+  <div class="tile"><h2 style="margin-top:0;font-size:20px">Run the numbers</h2>
+    {%- if related_calculator == "dscr" %}<p>See the payment, DSCR the way lenders figure it, and the most the rent can carry at DSCR 1.00.</p><a class="btn" href="/#dscr">Open the DSCR calculator</a>
+    {%- else %}<p>Monthly cash flow, cash-on-cash and cash to close. <span class="pend">Coming in Phase 1</span></p><a class="btn alt" href="/#more">Rental cash flow calculator</a>{% endif %}
+  </div>
+  {%- endif %}
+
+  {%- if g %}{% set gd = g.data %}{% set gslug = gd.slug or g.fileSlug %}{% set source = page.url %}{% include "partials/guide-form.njk" %}{% endif %}
+
+  {%- if faq and faq.length %}
+  <section class="faq"><h2>FAQ</h2>
+  {%- for f in faq %}<details><summary>{{ f.question }}</summary><p>{{ f.answer }}</p></details>{% endfor %}
+  </section>
+  {%- endif %}
+
+  {%- if sources and sources.length %}
+  <section><h2>Sources</h2><ul class="sources">
+  {%- for s in sources %}<li>{% if s.url %}<a href="{{ s.url }}" rel="noopener">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}{% if s.as_of %}, as of {{ s.as_of | niceDate }}{% endif %}</li>{% endfor %}
+  </ul></section>
+  {%- endif %}
+
+  <p class="edu">Educational content, not a loan offer or financial advice. Figures are estimates. Loan terms depend on underwriting and current guidelines. Loans offered by {{ LO.fullName }}, NMLS #{{ LO.nmls }}, at {{ S.poweredBy.company }}, NMLS #{{ S.poweredBy.nmls }}. <span class="pend">[PENDING – Nicole: article disclaimer wording]</span></p>
+
+  <div class="tile" style="background:var(--dg);color:#fff;border:0">
+    <h2 style="margin-top:0;color:#fff;font-size:22px">Get DFW deals that fit your buy box</h2>
+    <p>Tell us what you buy. Free, and your buy box is never sold or shared.</p>
+    <a class="btn" href="/#buy-box" style="background:var(--lg);border-color:var(--lg);color:#000">Start my buy box</a>
+  </div>
+</div>
+
+{% articleSchema %}

@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+---
+{%- set gslug = slug or page.fileSlug -%}{%- set gd = {"title": title, "summary": summary} -%}{%- set source = page.url -%}
+<div class="page-head"><div class="wrap"><span class="chip">Free guide</span><h1 style="margin-top:10px">{{ title }}</h1>{% if summary %}<p>{{ summary }}</p>{% endif %}</div></div>
+<div class="wrap art">
+  {%- if image %}<p><img src="{{ image }}" alt="{{ image_alt or ('Cover of ' + title) }}" width="780" loading="lazy" style="border:1px solid var(--line);border-radius:10px;margin-top:20px"></p>{% endif %}
+  <div class="body">{{ content | safe }}</div>
+  {% include "partials/guide-form.njk" %}
+  {%- set related = [] %}{% for p in collections.posts %}{% if p.data.guide == gslug %}{% set related = (related.push(p), related) %}{% endif %}{% endfor %}
+  {%- if related.length %}<h2>Read the article</h2><ul>{% for p in related %}<li><a href="{{ p.url }}">{{ p.data.title }}</a></li>{% endfor %}</ul>{% endif %}
+</div>

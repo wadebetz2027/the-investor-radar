@@ -1,0 +1,19 @@
+{#- expects: gd (guide data), gslug, source -#}
+<form class="guide" data-guide-form data-guide="{{ gslug }}" data-page="{{ source }}" novalidate>
+  <h2>Free one-page guide: {{ gd.title }}</h2>
+  {%- if gd.summary %}<p style="margin-top:0">{{ gd.summary }}</p>{% endif %}
+  <div class="row2">
+    <label class="f">First name<input type="text" name="first_name" autocomplete="given-name"><span class="err">Enter your first name.</span></label>
+    <label class="f">Email<input type="email" name="email" autocomplete="email"><span class="err">Enter a valid email.</span></label>
+  </div>
+  <div class="consent">
+    <label><input type="checkbox" name="c_guide"><span data-ct="guide">{{ settings.consent.guide }}</span></label>
+    <label><input type="checkbox" name="c_weekly"><span data-ct="weekly">{{ settings.consent.weekly }}</span></label>
+  </div>
+  <span class="err" data-cerr>Check the first box so we can send the guide.</span>
+  <p class="promise">Your information is never sold, rented or shared with wholesalers, agents or other lenders.</p>
+  <input type="hidden" name="submitted_at"><input type="hidden" name="source_page" value="{{ source }}"><input type="hidden" name="consent_text_json">
+  <button class="btn" type="submit">Send me the guide</button>
+  {%- if settings.site.draft %}<span class="note">Prototype: nothing is sent yet. Kit tags lead:guide and guide:{{ gslug }}. The guide PDF goes out by email from Kit after the form is wired.</span>{% endif %}
+  <div data-out></div>
+</form>

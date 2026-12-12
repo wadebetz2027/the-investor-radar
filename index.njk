@@ -1,0 +1,39 @@
+---
+title: "Learn: DSCR loans and rental investing in DFW"
+summary: "Short, practical articles on DSCR loans and buying rentals in Dallas-Fort Worth, each with a video, a calculator and a free one-page guide."
+permalink: /learn/
+layout: layouts/base.njk
+---
+{%- set posts = collections.posts | listed -%}
+{%- set cats = [] %}{% for p in posts %}{% if p.data.category and not (p.data.category in cats) %}{% set cats = (cats.push(p.data.category), cats) %}{% endif %}{% endfor %}
+<div class="page-head"><div class="wrap">
+  <h1>Learn: DSCR and rental investing</h1>
+  <p>{{ summary }}</p>
+</div></div>
+<div class="band"><div class="wrap">
+  {%- if cats.length > 1 %}
+  <div class="filters" role="group" aria-label="Filter by topic">
+    <button type="button" data-cat="" aria-pressed="true">All</button>
+    {%- for c in cats %}<button type="button" data-cat="{{ c }}" aria-pressed="false">{{ c }}</button>{% endfor %}
+  </div>
+  {%- endif %}
+  {%- if posts.length %}
+  <div class="posts" id="postList">
+  {%- for p in posts %}
+    <a class="post" href="{{ p.url }}" data-cat="{{ p.data.category }}">
+      <div class="thumb">{% set yt = p.data.video_url | youtubeId %}{% if p.data.image %}<img src="{{ p.data.image }}" alt="{{ p.data.image_alt or '' }}" loading="lazy">{% elif yt %}<img src="https://i.ytimg.com/vi/{{ yt }}/hqdefault.jpg" alt="" loading="lazy">{% else %}{{ p.data.category or "Learn" }}{% endif %}</div>
+      <div class="in">
+        {%- if settings.site.draft and p.data.compliance_status != "approved" %}<span class="chip draft">Not yet approved</span>{% elif p.data.category %}<span class="chip">{{ p.data.category }}</span>{% endif %}
+        <h2>{{ p.data.title }}</h2>
+        <p>{{ p.data.summary or p.data.answer }}</p>
+        <span class="meta">{{ p.data.date | niceDate }}{% if p.data.video_url %} · Video{% endif %}{% if p.data.guide %} · Free guide{% endif %}</span>
+      </div>
+    </a>
+  {%- endfor %}
+  </div>
+  {%- else %}
+  <p>New articles are on the way.</p>
+  {%- endif %}
+  <p style="margin-top:26px"><a class="btn alt" href="/guides/">Browse free guides</a></p>
+</div></div>
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"CollectionPage","name":title,"description":summary,"url":(page.url | absUrl),"hasPart":(posts | length)} | jsonld | safe }}</script>

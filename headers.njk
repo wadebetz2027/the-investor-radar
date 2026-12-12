@@ -1,0 +1,13 @@
+---
+permalink: /_headers
+eleventyExcludeFromCollections: true
+---
+/*
+{%- if settings.site.draft %}
+  X-Robots-Tag: noindex, nofollow, noarchive
+{%- endif %}
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+/admin/*
+  X-Robots-Tag: noindex, nofollow
