@@ -40,4 +40,7 @@
     bar.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
     document.querySelectorAll("#postList .post").forEach(p => { p.hidden = !!b.dataset.cat && p.dataset.cat !== b.dataset.cat; });
   });
+  // Markets menu: close on outside click or Escape
+  document.addEventListener("click", e => document.querySelectorAll(".mnu[open]").forEach(d => { if (!d.contains(e.target)) d.removeAttribute("open"); }));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".mnu[open]").forEach(d => { d.removeAttribute("open"); d.querySelector("summary").focus(); }); });
 })();
