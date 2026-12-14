@@ -1,14 +1,16 @@
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="{{ settings.site.name }} home"><img src="/assets/img/badge.webp" width="64" height="64" alt="{{ settings.site.name }}"></a>
+    <a class="logo" href="/" aria-label="{{ settings.site.name }} home"><img src="/assets/img/badge.webp" width="82" height="82" alt="{{ settings.site.name }}"></a>
     <nav class="main" aria-label="Main">
-      <a href="/">Home</a>
-      <a href="/#buy-box">Buy box</a>
-      <a href="/#dscr">DSCR calculator</a>
-      <a href="/dfw/"{% if page.url and page.url.startsWith('/dfw/') %} aria-current="page"{% endif %}>DFW</a>
+      <details class="mnu"><summary>Markets</summary>
+        <ul>{% for key, m in settings.markets %}{% if m.status == "live" %}<li><a href="{{ m.path }}"{% if page.url == m.path %} aria-current="page"{% endif %}>{{ m.label }}<small>Available now</small></a></li>{% endif %}{% endfor %}
+          <li class="soon">Additional markets planned</li>
+        </ul>
+      </details>
+      <a href="/#dscr">DSCR Calculator</a>
       <a href="/learn/"{% if page.url and page.url.startsWith('/learn/') %} aria-current="page"{% endif %}>Learn</a>
       <a href="/guides/"{% if page.url and page.url.startsWith('/guides/') %} aria-current="page"{% endif %}>Guides</a>
-      <a href="/#buy-box" class="navcta">Start my buy box</a>
+      <a href="/#get-started" class="navcta">Start My Buy Box</a>
     </nav>
   </div>
 </header>

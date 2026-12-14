@@ -11,6 +11,7 @@ eleventyExcludeFromCollections: true
 <title>The Investor Radar Phase 1 draft</title>
 <meta name="claude:search" content="Working draft prototype of an investor website with three views: a home page with a sign-up form and an illustrative sample deal brief, a two-step buy box sign-up form with separate consent checkboxes, and a DSCR loan calculator. Dark green, light green, black and white branding with a draft banner. Similar to a real estate investor lead-capture site and rental property calculator.">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="preload" as="image" href="/assets/img/hero/dfw-skyline-illustration-1280.webp" imagesrcset="/assets/img/hero/dfw-skyline-illustration-768.webp 768w, /assets/img/hero/dfw-skyline-illustration-1280.webp 1280w, /assets/img/hero/dfw-skyline-illustration-1672.webp 1672w" imagesizes="(orientation: portrait) 190vh, 100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -18,7 +19,7 @@ eleventyExcludeFromCollections: true
 /* Brand Guide v1 (Dec 7): Anton display, Poppins Bold headings, Roboto body. #216249 dark green, #91b3a7 light green, #000, #fff */
 :root{color-scheme:light;--dg:#216249;--lg:#91b3a7;--ink:#000;--bg:#fff;--mute:#3d4a45;--pend:#fff4cc;--pendb:#8a6a00}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:120px}
+html{scroll-padding-top:120px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Poppins,system-ui,sans-serif;font-weight:700;line-height:1.15;margin:0 0 .4em}
 .display{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05}
@@ -38,16 +39,29 @@ body.hide-notes .note{display:none}
 .banner .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
 .banner b{color:var(--lg)}
 .banner button{font:inherit;color:#000;background:var(--lg);border:0;border-radius:4px;padding:6px 10px;min-height:32px;cursor:pointer}
-header.site{background:var(--dg);color:#fff}
-header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;padding-bottom:12px}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
-.logo img{display:block;width:64px;height:64px}
+header.site{background:var(--dg);color:#fff;position:relative;z-index:40}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.logo img{display:block;width:82px;height:82px}
+@media(max-width:640px){.logo img{width:70px;height:70px}}
 .logo small{font-size:11px;line-height:1.3;color:#fff;opacity:.85}
 body.hide-notes .logo small{display:none}
-nav.main{display:flex;flex-wrap:wrap;gap:4px}
-nav.main a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+nav.main{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px}
+nav.main a,.mnu summary{color:#fff;text-decoration:none;padding:10px 12px;border-radius:6px;font:500 15.5px Roboto,sans-serif;min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
+nav.main a:hover,.mnu summary:hover{background:rgba(255,255,255,.1)}
 nav.main a[aria-current=page]{background:#fff;color:var(--dg)}
-nav.main a.navcta{background:var(--lg);color:#000;font-family:Poppins,sans-serif;font-weight:700}
+nav.main a.navcta{background:var(--lg);color:#000;font:700 15.5px Poppins,sans-serif;margin-left:6px}
+nav.main a.navcta:hover{filter:brightness(1.06);background:var(--lg)}
+.mnu{position:relative}
+.mnu summary{list-style:none;gap:6px}
+.mnu summary::-webkit-details-marker{display:none}
+.mnu summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.mnu[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.mnu ul{position:absolute;left:0;top:calc(100% + 6px);min-width:260px;list-style:none;margin:0;padding:8px;background:#fff;color:#000;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.25);z-index:60}
+.mnu li a{color:#000!important;display:flex!important;flex-direction:column;align-items:flex-start!important;gap:2px;padding:10px 12px!important}
+.mnu li a:hover{background:#eef4f1!important}
+.mnu li a small{font-size:12.5px;color:var(--mute)}
+.mnu li.soon{padding:10px 12px;font-size:13px;color:var(--mute);border-top:1px solid #e2ebe7;margin-top:4px}
 </style>
 <div class="banner" role="note" aria-label="Draft notice">
   <div class="wrap">
@@ -58,18 +72,19 @@ nav.main a.navcta{background:var(--lg);color:#000;font-family:Poppins,sans-serif
 <header class="site">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="The Investor Radar home">
-      <img src="/assets/img/badge.webp" width="64" height="64" alt="The Investor Radar">
+      <img src="/assets/img/badge.webp" width="82" height="82" alt="The Investor Radar">
       <small>Draft raster from Brand Guide.<br>SVG and favicon PENDING Madison</small>
     </a>
     <nav class="main" aria-label="Main">
-      <a href="#home" data-nav="home">Home</a>
-      <a href="#buy-box" data-nav="buy-box">Buy box</a>
-      <a href="#dscr" data-nav="dscr">DSCR calculator</a>
-      <a href="/dfw/">DFW</a>
+      <details class="mnu"><summary>Markets</summary>
+        <ul>{% endraw %}{% for key, m in settings.markets %}{% if m.status == "live" %}<li><a href="{{ m.path }}">{{ m.label }}<small>Available now</small></a></li>{% endif %}{% endfor %}{% raw %}
+          <li class="soon">Additional markets planned</li>
+        </ul>
+      </details>
+      <a href="#dscr" data-nav="dscr">DSCR Calculator</a>
       <a href="/learn/">Learn</a>
       <a href="/guides/">Guides</a>
-      <a href="#more" data-nav="more">More pages</a>
-      <a href="#buy-box" class="navcta">Start my buy box</a>
+      <a href="#get-started" class="navcta">Start My Buy Box</a>
     </nav>
   </div>
 </header>
@@ -78,201 +93,416 @@ nav.main a.navcta{background:var(--lg);color:#000;font-family:Poppins,sans-serif
 
 <!-- ================= HOME ================= -->
 <style>
-.hero{background:var(--dg);color:#fff;padding:28px 0 36px}
-.hero .grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:880px){.hero .grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}}
-.hero h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,8vw,64px);line-height:1.02;letter-spacing:.01em;margin-bottom:14px}
-.hero p.lead{font-size:18px;max-width:34em;margin:0 0 14px}
-.hero ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.hero li{padding-left:26px;position:relative}
-.hero li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:50%;background:var(--lg)}
-.hero .note{color:#3b2d00}
-.card{background:#fff;color:#000;border-radius:12px;padding:20px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
-.sample{padding:36px 0;background:var(--lg)}
-.sample a{color:#000}
-.sample .grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:880px){.sample .grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
-.brief{background:#fff;border:2px solid var(--dg);border-radius:12px;overflow:hidden}
-.brief .tag{background:#000;color:#fff;font-weight:700;padding:8px 14px;font-size:14px}
-.brief .body{padding:16px}
-.brief dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px;margin:12px 0}
-.brief dt{font-size:13px;color:var(--mute)}
-.brief dd{margin:0;font-family:Poppins,sans-serif;font-weight:700;font-size:18px}
-.brief dd small{font-family:Roboto,sans-serif;font-weight:500;font-size:12px;color:var(--dg);display:block}
-.rules{margin:8px 0 12px;padding-left:20px}.rules li{margin-bottom:6px}
-.flags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
-.flags span{font:600 12px Poppins,sans-serif;background:var(--dg);color:#fff;border-radius:999px;padding:3px 10px}
-.brief .foot{font-size:12.5px;color:var(--mute);border-top:1px solid #d5e2dc;padding-top:10px}
-.band{padding:36px 0}
-.tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.tile{border:1px solid #cfdcd6;border-radius:12px;padding:18px;background:#fff}
-.tile h3{font-size:19px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:8px;border:2px solid var(--dg);background:var(--dg);color:#fff;font:600 16px/1.2 Poppins,sans-serif;text-decoration:none;cursor:pointer}
+/* Shared home rhythm */
+.sec{padding:clamp(56px,8vw,96px) 0}
+.sec.tight{padding:clamp(44px,6vw,72px) 0}
+.sec.lgbg{background:var(--lg)}
+.sec.dgbg{background:var(--dg);color:#fff}
+.sec.blk{background:#000;color:#fff}
+.kicker{display:block;font:600 13px/1.2 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px;color:var(--dg)}
+.dgbg .kicker,.blk .kicker{color:var(--lg)}
+.h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:.005em;margin:0 0 18px;max-width:20ch}
+.intro{font-size:clamp(17px,1.6vw,19px);line-height:1.6;max-width:40em;margin:0 0 28px}
+.split{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.split{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}.split.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.textlink{font:700 16px Poppins,sans-serif;color:var(--dg);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+.dgbg .textlink,.blk .textlink{color:var(--lg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:13px 22px;border-radius:6px;border:2px solid var(--dg);background:var(--dg);color:#fff;font:600 16px/1.2 Poppins,sans-serif;text-decoration:none;cursor:pointer}
 .btn.alt{background:#fff;color:var(--dg)}
 .btn.blk{background:#000;border-color:#000}
+.btn.lgt{background:var(--lg);border-color:var(--lg);color:#000}
+.btn.ghost{background:transparent;border-color:#fff;color:#fff}
 .btn:hover{filter:brightness(1.08)}
+.tile{border:1px solid #cfdcd6;border-radius:12px;padding:18px;background:#fff}
+.tile h3{font-size:19px}
+.band{padding:36px 0}
+/* Scroll reveal: only when JS has marked the page ready, so content stays visible without JS */
+.rv-on .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv-on .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv-on .rv{opacity:1;transform:none}}
 </style>
+
 <section data-view="home" aria-labelledby="h-home">
-  <div class="hero">
-    <div class="wrap grid">
-      <div>
-        <h1 id="h-home">Rentals that fit your buy box. Screened the way lenders look at them.</h1>
-        <p class="lead">Tell us what you buy and where. The Radar screens listings in your markets for DSCR and cash flow and sends you the ones that fit. Free. Starting in Dallas-Fort Worth, with more markets on the way.</p>
-        <ul>
-          <li>Matched to your markets, price range and strategy</li>
-          <li>DSCR figured the way lenders figure it</li>
-          <li>Your buy box is never sold or shared</li>
-        </ul>
-        <span class="note">DRAFT COPY. [PENDING – Madison: final headline and promise copy] [PENDING – Nicole: copy review]. Promise copy describes the planned service; Phase 1 has no live deals yet.</span>
-      </div>
-      <div class="card" id="homeStep1"></div>
-    </div>
-  </div>
 
+  <!-- 1. Cinematic hero -->
   <style>
-  .how{padding:30px 0;border-bottom:1px solid #cfdcd6}
-  .how ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:h}
-  .how li{counter-increment:h;display:flex;gap:12px;align-items:flex-start}
-  .how li::before{content:counter(h);flex:none;width:40px;height:40px;border-radius:50%;background:var(--dg);color:#fff;display:grid;place-items:center;font:400 22px Anton,Impact,sans-serif}
-  .how b{font-family:Poppins,sans-serif;display:block}
+  .hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#05100c;min-height:clamp(560px,72vh,780px);display:flex;align-items:center}
+  .hero-media{position:absolute;inset:0;z-index:-1;overflow:hidden}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 55%;transform-origin:70% 45%;animation:heroDrift 22s ease-in-out infinite alternate;will-change:transform}
+  @keyframes heroDrift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.07) translate3d(-1.6%,0,0)}}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.72) 34%,rgba(0,0,0,.30) 62%,rgba(0,0,0,.08) 100%),linear-gradient(0deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 38%)}
+  .radar{position:absolute;right:8%;top:50%;width:min(52vw,640px);aspect-ratio:1;translate:0 -50%;pointer-events:none}
+  .radar .sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(145,179,167,0) 0deg,rgba(145,179,167,0) 300deg,rgba(145,179,167,.20) 352deg,rgba(145,179,167,.32) 360deg);animation:sweep 9s linear infinite;mask:radial-gradient(circle,#000 0 69%,transparent 70%);-webkit-mask:radial-gradient(circle,#000 0 69%,transparent 70%)}
+  @keyframes sweep{to{transform:rotate(360deg)}}
+  .radar .ring{position:absolute;border-radius:50%;border:1px solid rgba(145,179,167,.22);inset:var(--i)}
+  .blip{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--lg);box-shadow:0 0 0 0 rgba(145,179,167,.5);opacity:.55;animation:blip 4.8s ease-in-out infinite alternate}
+  .blip.b1{left:61%;top:38%}.blip.b2{left:40%;top:58%;animation-delay:-1.6s}.blip.b3{left:70%;top:63%;animation-delay:-3.1s}
+  @keyframes blip{from{opacity:.25;box-shadow:0 0 0 0 rgba(145,179,167,.35)}to{opacity:.7;box-shadow:0 0 0 10px rgba(145,179,167,0)}}
+  .hero.paused .hero-img,.hero.paused .sweep,.hero.paused .blip{animation-play-state:paused}
+  .hero-copy{position:relative;padding-top:56px;padding-bottom:84px;width:100%}
+  .hero-copy .inner{max-width:640px}
+  .hero .eyebrow{display:block;font:600 13px/1.2 Poppins,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--lg);margin:0 0 18px}
+  .hero h1{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;font-size:clamp(44px,6.6vw,84px);line-height:1;letter-spacing:.005em;margin:0 0 20px;text-wrap:balance}
+  .hero .lead{font-size:clamp(17px,1.7vw,20px);line-height:1.6;margin:0 0 18px;max-width:34em;color:#f1f5f3}
+  .mktline{display:flex;align-items:center;gap:10px;font:500 15px Roboto,sans-serif;color:#dfe9e5;margin:0 0 28px}
+  .mktline i{width:9px;height:9px;border-radius:50%;background:var(--lg);box-shadow:0 0 0 4px rgba(145,179,167,.25);flex:none}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-foot{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .hero-foot small{font-size:12px;color:#c9d6d1}
+  .pausebtn{font:500 13px Roboto,sans-serif;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 14px;min-height:36px;cursor:pointer}
+  .pausebtn:hover{background:rgba(0,0,0,.65)}
+  .hero .note{color:#3b2d00;max-width:640px}
+  @media (max-width:760px){
+    .hero{min-height:min(80svh,680px);align-items:flex-end}
+    .hero-img{object-position:78% 50%;animation-duration:26s}
+    .hero-shade{background:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.72) 46%,rgba(0,0,0,.28) 78%,rgba(0,0,0,.12) 100%)}
+    .radar,.blip{display:none}
+    .hero-copy{padding-top:96px;padding-bottom:84px}
+  }
+  @media (prefers-reduced-motion:reduce){.pausebtn{display:none}.radar .sweep{opacity:.0}}
   </style>
-  <style>
-  .mkts{padding:28px 0;border-bottom:1px solid #cfdcd6}
-  .mkgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:12px}
-  .mk{border:2px solid var(--dg);border-radius:12px;padding:18px;text-decoration:none;color:#000;display:grid;gap:6px;background:#fff}
-  .mk b{font:400 30px/1.05 Anton,Impact,sans-serif;color:var(--dg)}
-  .mk.soon{border-style:dashed;border-color:#6b7c75;color:var(--mute)}
-  .mk .go{font:700 15px Poppins,sans-serif;color:var(--dg)}
-  </style>
-  <div class="mkts">
-    <div class="wrap">
-      <h2>Pick your market</h2>
-      <div class="mkgrid" id="mkGrid"></div>
-      <span class="note">Each market gets its own page: /dfw/ now; later /houston/, /atlanta/ and so on, added from the settings file only in states where the team is licensed. [PENDING – Wade: next markets]</span>
+  <div class="hero" id="top">
+    <div class="hero-media" aria-hidden="true">
+      <img class="hero-img" src="/assets/img/hero/dfw-skyline-illustration-1280.webp"
+        srcset="/assets/img/hero/dfw-skyline-illustration-768.webp 768w, /assets/img/hero/dfw-skyline-illustration-1280.webp 1280w, /assets/img/hero/dfw-skyline-illustration-1672.webp 1672w"
+        sizes="(orientation: portrait) 190vh, 100vw" width="1672" height="941" alt="" fetchpriority="high" decoding="async">
+      <div class="hero-shade"></div>
+      <div class="radar"><span class="ring" style="--i:0"></span><span class="ring" style="--i:16%"></span><span class="ring" style="--i:32%"></span><span class="sweep"></span></div>
+      <span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span>
     </div>
-  </div>
-
-  <div class="how">
-    <div class="wrap">
-      <h2>How it works</h2>
-      <ol>
-        <li><span><b>Set your buy box once</b>Markets, price range, property type and strategy. About a minute, and you can edit it from any email.</span></li>
-        <li><span><b>We screen listings in your markets</b>DSCR figured the way lenders figure it, plus estimated cash flow, with every number marked as an estimate.</span></li>
-        <li><span><b>You get only the matches</b>Deals that fit your buy box, by email. Want financing help on one? Ask for it with one click.</span></li>
-      </ol>
-      <span class="note">Flow idea from the inspiration sites: a short numbered "getting started" strip right under the hero. Describes the planned service; matches start in Phase 2. Condition screening is left out until Wade confirms a vendor. [PENDING – Madison: copy] [PENDING – Nicole]</span>
-    </div>
-  </div>
-
-  <div class="sample">
-    <div class="wrap grid">
-      <div>
-        <h2>What a deal brief looks like</h2>
-        <p>Each week the Radar sends deals that match your buy box, with every figure marked as an estimate. Here is the format, using made-up numbers.</p>
-        <h3 style="font-size:18px;margin-top:18px">What every deal must pass</h3>
-        <ul class="rules">
-          <li>Matches your buy box: market, price, type, bedrooms, strategy</li>
-          <li>DSCR figured the lender way: rent ÷ full payment with taxes, insurance and HOA</li>
-          <li>Every rent, value, tax, insurance and payment figure marked "Estimate," with its source and date</li>
-          <li>A link to the public listing, never copied photos or descriptions</li>
-        </ul>
-        <p><a href="#dscr">Run your own numbers in the DSCR calculator</a></p>
-        <span class="note">Condition rating removed until Wade confirms the condition-screening vendor. [PENDING – Wade] PENDING – Nicole: approve sample deal format before any real brief is shown. Rate assumption display PENDING – Wade. No rate, payment or down payment shown here on purpose.</span>
-      </div>
-      <article class="brief" aria-label="Illustrative example deal brief, not a real property">
-        <div class="tag">ILLUSTRATIVE EXAMPLE · NOT A REAL PROPERTY OR LISTING</div>
-        <div class="body">
-          <h3>Sample: 3 bed, 2 bath single-family</h3>
-          <p style="margin:0;color:var(--mute);font-size:14px">Example City, TX · Example ZIP · made-up figures for format only</p>
-          <div class="flags"><span>Matches buy box</span><span>DSCR 1.00+</span></div>
-          <dl>
-            <div><dt>List price</dt><dd>$289,000<small>Example</small></dd></div>
-            <div><dt>Rent range</dt><dd>$2,150 to $2,300<small>Estimate</small></dd></div>
-            <div><dt>DSCR (lender way)</dt><dd>1.04<small>Estimate, at a rate assumption</small></dd></div>
-            <div><dt>Est. cash flow</dt><dd>Positive<small>Estimate, at a rate assumption</small></dd></div>
-            <div><dt>Market</dt><dd>DFW<small>Example</small></dd></div>
-            <div><dt>Listing</dt><dd style="font-size:15px">Link to public listing<small>No copied photos or descriptions</small></dd></div>
-          </dl>
-          <p class="foot">Confidential. Estimates only. Rent estimates, AVMs, and suggested offers are starting points, not appraisals. Final terms depend on full underwriting and the lender's current guidelines. This is not a loan offer.</p>
+    <div class="wrap hero-copy">
+      <div class="inner">
+        <span class="eyebrow">Real estate investment intelligence</span>
+        <h1 id="h-home">Find rental properties that fit your buy box.</h1>
+        <p class="lead">Define your investment criteria, explore the numbers behind potential deals and prepare for opportunities that align with your strategy.</p>
+        <p class="mktline"><i aria-hidden="true"></i>Launching in Dallas-Fort Worth. Additional markets planned.</p>
+        <div class="ctas">
+          <a class="btn lgt" href="#get-started">Build My Buy Box</a>
+          <a class="btn ghost" href="#dscr">Explore the DSCR Calculator</a>
         </div>
-      </article>
-    </div>
-  </div>
-
-  <style>
-  .dash{background:#000;color:#fff;padding:34px 0}
-  .dash .wrap{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
-  @media(min-width:880px){.dash .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
-  .dash h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(30px,5vw,44px);letter-spacing:.01em}
-  .dash .soon{display:inline-block;background:var(--lg);color:#000;font:700 13px Poppins,sans-serif;padding:3px 10px;border-radius:999px;margin-bottom:10px}
-  .ghost{border:2px dashed var(--lg);border-radius:12px;padding:16px;display:grid;gap:10px}
-  .ghost i{display:block;height:14px;border-radius:4px;background:#2b3b35}
-  .ghost i:nth-child(2){width:80%}.ghost i:nth-child(3){width:60%}
-  .ghost p{margin:0;color:var(--lg);font-size:14px}
-  </style>
-  <div class="dash" id="dashSlot">
-    <div class="wrap">
-      <div>
-        <span class="soon">Coming soon</span>
-        <h2>The Investor Radar dashboard</h2>
-        <p>One place to screen rentals in your markets against your buy box. Join the buy box to get first access when it opens.</p>
-        <a class="btn" href="#buy-box" data-entry="dashboard" style="background:var(--lg);border-color:var(--lg);color:#000">Get first access</a>
-        <span class="note">Placeholder only. No listing data, rates or APRs on this site until data rights are confirmed in writing and Nicole approves the rate display (Reg Z: APR beside any rate, date stamp, "subject to change"). Sign-ups from this button get the tag interest:dashboard. [PENDING – Madison: copy]</span>
-      </div>
-      <div class="ghost" aria-hidden="true"><i></i><i></i><i></i><p>Dashboard preview pending. No real data shown.</p></div>
-    </div>
-  </div>
-
-  <style>
-  .strats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-  .strat{border:2px solid var(--dg);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;background:#fff}
-  .strat h3{font-size:18px;margin:0}
-  .strat p{margin:0;flex:1}
-  .strat a{font-weight:700}
-  </style>
-  <div class="band" style="padding-bottom:0">
-    <div class="wrap">
-      <h2>Built for how you invest</h2>
-      <div class="strats" id="stratBlocks"></div>
-      <span class="note">Flow idea from the inspiration sites: one block per investor type, each starting the buy box with that strategy already picked (tag entry:strategy-{name}). [PENDING – Madison: copy]</span>
-    </div>
-  </div>
-
-  <div class="band">
-    <div class="wrap">
-      <h2>Free tools, no email wall</h2>
-      <div class="tiles">
-        <div class="tile"><h3>DSCR loan calculator</h3><p>Will this rental qualify? See the payment, DSCR the lender way, and the most you could borrow at DSCR 1.00.</p><a class="btn" href="#dscr">Open the DSCR calculator</a></div>
-        <div class="tile"><h3>Rental cash flow calculator</h3><p>Monthly cash flow, cash-on-cash and cash to close.</p><a class="btn alt" href="#more">Phase 1, not in this prototype</a></div>
-        <div class="tile" id="homeLO"></div>
+        <span class="note">Hero copy from Emily's Dec 13 direction. [PENDING – Madison: final copy] [PENDING – Nicole: review]. Image is an AI-generated illustration of a Dallas-style skyline; the radar rings and dots are decoration, not property data.</span>
       </div>
     </div>
-  </div>
-
-  <style>
-  .cmp{width:100%;border-collapse:collapse;font-size:15px}
-  .cmp th,.cmp td{padding:10px 8px;border-bottom:1px solid #cfdcd6;text-align:left;vertical-align:top}
-  .cmp th{font:700 15px Poppins,sans-serif}
-  .cmp td:nth-child(n+2){text-align:center;width:24%}
-  .cmp .y{color:var(--dg);font-weight:700}
-  .soon2{font-size:12px;color:var(--mute);display:block}
-  </style>
-  <div class="band" style="background:#fff;border-top:1px solid #cfdcd6">
-    <div class="wrap">
-      <h2>What's free, and what your buy box adds</h2>
-      <p style="margin-top:0">Everything here is free. A buy box just tells us what to send you.</p>
-      <div class="scroll"><table class="cmp">
-        <thead><tr><th scope="col">Feature</th><th scope="col">Anyone</th><th scope="col">With a buy box</th></tr></thead>
-        <tbody id="cmpRows"></tbody>
-      </table></div>
-      <span class="note">Flow idea from the inspiration sites: show plainly what's open and what a sign-up adds, with later features labeled as coming. Phase 2 and 3 rows follow the site plan. Nothing here is paid. [PENDING – Nicole: "coming" labels are not timing promises]</span>
+    <div class="wrap hero-foot">
+      <small>Illustration. Not an actual property or listing.</small>
+      <button type="button" class="pausebtn" id="heroPause" aria-pressed="false">Pause motion</button>
     </div>
   </div>
 
-  <div class="band" style="padding-top:0">
-    <div class="wrap faq" style="max-width:860px" id="homeFaq"></div>
+  <!-- 2. How it works -->
+  <style>
+  .steps3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);border-top:2px solid #000}
+  @media(min-width:860px){.steps3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .steps3 li{padding:26px 0 6px;border-bottom:1px solid #cfdcd6}
+  @media(min-width:860px){.steps3 li{padding:30px 28px 10px 0;border-bottom:0}.steps3 li+li{padding-left:28px;border-left:1px solid #cfdcd6}}
+  .steps3 .n{display:block;font:400 46px/1 Anton,Impact,sans-serif;color:var(--dg);margin-bottom:12px}
+  .steps3 h3{font-size:21px;margin:0 0 8px}
+  .steps3 p{margin:0;color:#1d2925}
+  </style>
+  <div class="sec" id="how-it-works">
+    <div class="wrap">
+      <div class="rv">
+        <span class="kicker">How it works</span>
+        <h2 class="h2">Know your numbers before the deal finds you.</h2>
+      </div>
+      <ol class="steps3 rv">
+        <li><span class="n" aria-hidden="true">01</span><h3>Define your buy box</h3><p>Markets, price range, property type, strategy and must-haves. It takes about a minute, and you can change it any time.</p></li>
+        <li><span class="n" aria-hidden="true">02</span><h3>Run the numbers the lender's way</h3><p>See Debt Service Coverage Ratio (DSCR), the way DSCR lenders figure it, next to estimated cash flow. Every figure is labeled as an estimate.</p></li>
+        <li><span class="n" aria-hidden="true">03</span><h3>Stay ready as the Radar rolls out</h3><p>Sign up for Investor Radar updates, guides and tools. Matched deal previews are planned for a later phase.</p></li>
+      </ol>
+      <span class="note">Step 3 no longer promises deal delivery (Dec 13 direction). [PENDING – Madison: copy]</span>
+    </div>
+  </div>
+
+  <!-- 3. Sample investment opportunities -->
+  <style>
+  .deals{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+  @media(min-width:760px){.deals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .deal{background:#fff;border-radius:10px;display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.08);box-shadow:0 1px 0 rgba(0,0,0,.04)}
+  .deal .top{padding:18px 20px 14px;border-bottom:1px solid #e2ebe7}
+  .deal .tag{display:inline-block;font:600 11px Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#000;background:var(--pend);border:1px solid var(--pendb);border-radius:3px;padding:2px 7px;margin-bottom:10px}
+  .deal h3{font-size:19px;margin:0 0 4px}
+  .deal .where{font-size:14px;color:var(--mute);margin:0}
+  .deal dl{margin:0;padding:8px 20px 4px;flex:1}
+  .deal dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid #eef3f1}
+  .deal dl div:last-child{border-bottom:0}
+  .deal dt{font-size:14px;color:var(--mute)}
+  .deal dd{margin:0;font:700 17px Poppins,sans-serif;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .deal dd.big{font:400 30px/1 Anton,Impact,sans-serif;color:var(--dg);letter-spacing:.01em}
+  .deal .strat{padding:12px 20px 16px;font-size:13px;color:var(--mute);border-top:1px solid #e2ebe7}
+  .deal .strat b{color:#000;font-weight:600}
+  .dealfoot{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;margin-top:26px}
+  .dealfoot p{margin:0;font-size:13.5px;max-width:52em;color:#13211c}
+  .criteria{margin:0 0 30px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
+  .criteria li::before{content:"";display:inline-block;width:7px;height:7px;background:var(--dg);border-radius:50%;margin-right:8px;vertical-align:2px}
+  </style>
+  <div class="sec lgbg" id="sample-deals">
+    <div class="wrap">
+      <div class="rv">
+        <span class="kicker" style="color:#000">Sample opportunity previews</span>
+        <h2 class="h2">What a Radar deal preview will look like.</h2>
+        <p class="intro">Each preview puts the numbers an investor checks first side by side, with every figure marked as an estimate. These three are fictional examples to show the format.</p>
+        <ul class="criteria" aria-label="What every preview is checked against">
+          <li>Matches the buy box</li><li>DSCR figured the lender way</li><li>Every figure labeled with its source and date</li><li>Links to the public listing, never copied photos</li>
+        </ul>
+      </div>
+      <div class="deals rv" id="dealCards">
+        <article class="deal" aria-label="Fictional example A, not a real property">
+          <div class="top"><span class="tag">Fictional example A</span><h3>Single-family · 3 bd · 2 ba</h3><p class="where">Collin County area · no real address</p></div>
+          <dl>
+            <div><dt>DSCR, lender way (est.)</dt><dd class="big">1.04</dd></div>
+            <div><dt>List price (example)</dt><dd>$289,000</dd></div>
+            <div><dt>Monthly rent (est.)</dt><dd>$2,150–$2,300</dd></div>
+            <div><dt>Rent-to-price (midpoint)</dt><dd>0.77%</dd></div>
+          </dl>
+          <p class="strat">Strategy fit: <b>Long-term rental</b></p>
+        </article>
+        <article class="deal" aria-label="Fictional example B, not a real property">
+          <div class="top"><span class="tag">Fictional example B</span><h3>Townhome · 3 bd · 2.5 ba</h3><p class="where">Tarrant County area · no real address</p></div>
+          <dl>
+            <div><dt>DSCR, lender way (est.)</dt><dd class="big">1.08</dd></div>
+            <div><dt>List price (example)</dt><dd>$245,000</dd></div>
+            <div><dt>Monthly rent (est.)</dt><dd>$1,950–$2,050</dd></div>
+            <div><dt>Rent-to-price (midpoint)</dt><dd>0.82%</dd></div>
+          </dl>
+          <p class="strat">Strategy fit: <b>Long-term rental</b></p>
+        </article>
+        <article class="deal" aria-label="Fictional example C, not a real property">
+          <div class="top"><span class="tag">Fictional example C</span><h3>Duplex · 2 units</h3><p class="where">Dallas County area · no real address</p></div>
+          <dl>
+            <div><dt>DSCR, lender way (est.)</dt><dd class="big">1.12</dd></div>
+            <div><dt>List price (example)</dt><dd>$415,000</dd></div>
+            <div><dt>Monthly rent, both units (est.)</dt><dd>$3,400–$3,600</dd></div>
+            <div><dt>Rent-to-price (midpoint)</dt><dd>0.84%</dd></div>
+          </dl>
+          <p class="strat">Strategy fit: <b>Long-term rental or BRRRR</b></p>
+        </article>
+      </div>
+      <div class="dealfoot rv">
+        <p>Fictional examples, not real properties or listings. Estimates only. DSCR figures assume an illustrative rate and are not a rate quote or loan offer. Final terms depend on full underwriting and the lender's current guidelines.</p>
+        <a class="btn blk" href="#get-started" data-entry="deal-previews">Get updates on deal previews</a>
+      </div>
+      <span class="note">Sample format PENDING – Nicole. Rate assumption display PENDING – Wade. No condition or turnkey claims until the condition-screening vendor is confirmed. No addresses anywhere in the page source.</span>
+    </div>
+  </div>
+
+  <!-- 4. Strategies and buy box criteria -->
+  <style>
+  .stratlist{display:grid;grid-template-columns:minmax(0,1fr);border-top:2px solid #000}
+  @media(min-width:760px){.stratlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .strat{padding:22px 0;border-bottom:1px solid #cfdcd6;display:grid;gap:6px}
+  @media(min-width:760px){.strat:nth-child(odd){padding-right:28px;border-right:1px solid #cfdcd6}.strat:nth-child(even){padding-left:28px}}
+  .strat h3{font-size:21px;margin:0}
+  .strat p{margin:0;color:#1d2925}
+  .strat a{font:700 15px Poppins,sans-serif;color:var(--dg);text-decoration:none;justify-self:start;margin-top:4px}
+  .strat a:hover{text-decoration:underline}
+  .boxlist{margin:0;padding:0;list-style:none;display:grid;gap:0;border-top:2px solid #000}
+  .boxlist li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #cfdcd6;font-size:15.5px}
+  .boxlist li b{font-family:Poppins,sans-serif;font-weight:600}
+  .boxlist li span{color:var(--mute);text-align:right}
+  </style>
+  <div class="sec" id="strategies">
+    <div class="wrap split">
+      <div class="rv">
+        <span class="kicker">Strategies and buy box</span>
+        <h2 class="h2">Built around how you invest.</h2>
+        <p class="intro">Pick a strategy to start your buy box with it already selected, then add the details that make a property a fit for you.</p>
+        <ul class="boxlist" aria-label="What a buy box covers">
+          <li><b>Markets</b><span>Counties and cities</span></li>
+          <li><b>Property types</b><span>Single-family, townhome, 2 to 4 units</span></li>
+          <li><b>Price range</b><span>Your minimum and maximum</span></li>
+          <li><b>Must-haves</b><span>DSCR 1.00 or better, positive cash flow and more</span></li>
+          <li><b>Financing approach</b><span>Cash, DSCR loan, conventional, hard money</span></li>
+          <li><b>Timeline</b><span>From next 3 months to just browsing</span></li>
+        </ul>
+      </div>
+      <div class="stratlist rv" id="stratBlocks"></div>
+    </div>
+    <div class="wrap"><span class="note">Each strategy link pre-checks that strategy in Step 2 (tag entry:strategy-{name}). [PENDING – Madison: copy]</span></div>
+  </div>
+
+  <!-- 5. DSCR calculator feature -->
+  <style>
+  .eqbox{border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:clamp(20px,3vw,32px);background:rgba(0,0,0,.18);color:#fff}
+  .eqbox .v{color:#fff}
+  .eqbox .row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end;text-align:center}
+  .eqbox .v{display:block;font:400 clamp(30px,4.4vw,48px)/1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums}
+  .eqbox .l{display:block;font-size:13px;color:#d4e3dd;margin-top:8px}
+  .eqbox .op{font:400 clamp(26px,3.4vw,38px)/1 Anton,Impact,sans-serif;color:var(--lg);padding-bottom:22px}
+  .eqbox .res .v{color:var(--lg)}
+  .eqbox ul{margin:22px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.2);list-style:none;display:grid;gap:8px;font-size:15px}
+  .eqbox ul b{color:var(--lg);font-weight:600}
+  .eqbox small{display:block;margin-top:14px;font-size:12.5px;color:#cfe0d9}
+  </style>
+  <div class="sec dgbg" id="dscr-feature">
+    <div class="wrap split even">
+      <div class="rv">
+        <span class="kicker">Free calculator</span>
+        <h2 class="h2">Debt Service Coverage Ratio, the way lenders figure it.</h2>
+        <p class="intro">DSCR lenders divide the monthly rent by the full monthly payment: principal, interest, taxes, insurance and HOA. Enter a property and your own rate to see the payment, the lender's DSCR beside the investor-style net operating income (NOI) version, and the most the rent can carry at DSCR 1.00. Results show right away, no sign-up needed.</p>
+        <div class="ctas"><a class="btn lgt" href="#dscr">Open the DSCR calculator</a></div>
+        <p style="margin:18px 0 0;font-size:14px;color:#d4e3dd">Rental cash flow calculator: planned.</p>
+      </div>
+      <div class="eqbox rv" aria-label="Worked example with made-up numbers">
+        <div class="row">
+          <div><span class="v">$2,400</span><span class="l">Monthly rent</span></div>
+          <div class="op" aria-hidden="true">÷</div>
+          <div><span class="v">$2,259</span><span class="l">Full payment (PITIA)</span></div>
+          <div class="op" aria-hidden="true">=</div>
+          <div class="res"><span class="v">1.06</span><span class="l">DSCR</span></div>
+        </div>
+        <ul>
+          <li><b>1.00 or higher</b> means the rent covers the full payment.</li>
+          <li><b>Rate field starts blank.</b> You enter the rate you were quoted or want to test.</li>
+          <li><b>Estimates only.</b> Not a loan offer. Final terms depend on underwriting.</li>
+        </ul>
+        <small>Made-up example numbers. Same math as test case 1 in the calculator checks.</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. DFW market introduction -->
+  <style>
+  .mkt{display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+  @media(min-width:900px){.mkt{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+  .mkt .big{font:400 clamp(56px,9vw,120px)/.9 Anton,Impact,sans-serif;color:var(--dg);margin:0 0 10px;letter-spacing:.01em}
+  .places{display:grid;gap:18px}
+  .places h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 6px;font-weight:600}
+  .places p{margin:0;font-size:17px;line-height:1.7}
+  </style>
+  <div class="sec" id="market">
+    <div class="wrap mkt">
+      <div class="rv">
+        <span class="kicker">Our first market</span>
+        <p class="big" aria-hidden="true">DFW</p>
+        <h2 class="h2" style="font-size:clamp(28px,3.6vw,40px)">Dallas-Fort Worth comes first.</h2>
+        <p class="intro" id="mktIntro">The Radar starts across the four core DFW counties and their larger cities. Additional markets are planned, only in states where our loan officers are licensed.</p>
+        <a class="textlink" href="/dfw/">Explore Dallas-Fort Worth</a>
+      </div>
+      <div class="places rv" id="mktPlaces">{% endraw %}{% for key, m in settings.markets %}{% if m.status == "live" %}
+        <div><h3>Counties</h3><p>{{ m.counties | join(" · ") }}</p></div>
+        <div><h3>Cities</h3><p>{{ m.cities | join(" · ") }}</p></div>{% endif %}{% endfor %}{% raw %}
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Learn -->
+  <style>
+  .learnlist{list-style:none;margin:0;padding:0;border-top:2px solid #000}
+  .learnlist li{border-bottom:1px solid rgba(0,0,0,.18)}
+  .learnlist a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:20px 0;color:#000;text-decoration:none}
+  .learnlist a:hover h3{text-decoration:underline}
+  .learnlist h3{font-size:clamp(19px,2vw,23px);margin:0}
+  .learnlist p{grid-column:1;margin:0;color:#13211c;font-size:15px}
+  .learnlist .cat{grid-column:2;grid-row:1/span 2;align-self:center;font:600 12px Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dg)}
+  </style>
+  <div class="sec lgbg" id="learn">
+    <div class="wrap split">
+      <div class="rv">
+        <span class="kicker" style="color:#000">Learn</span>
+        <h2 class="h2">Short answers to the questions investors ask.</h2>
+        <p class="intro">Practical articles on DSCR loans and rental investing, each with a video, a calculator and a free one-page guide.</p>
+        <p style="display:flex;gap:22px;flex-wrap:wrap;margin:0"><a class="textlink" href="/learn/" style="color:#000">All articles</a><a class="textlink" href="/guides/" style="color:#000">Free guides</a></p>
+      </div>
+      <ul class="learnlist rv">{% endraw %}{% set hp = collections.posts | listed %}{% for p in hp.slice(0, 3) %}
+        <li><a href="{{ p.url }}"><h3>{{ p.data.title }}</h3><span class="cat">{{ p.data.category or "Learn" }}</span><p>{{ p.data.summary or p.data.answer }}</p></a></li>{% else %}
+        <li><a href="/learn/"><h3>New articles are on the way</h3><p>Browse the Learn section.</p></a></li>{% endfor %}{% raw %}
+      </ul>
+    </div>
+  </div>
+
+  <!-- 8. Future platform capabilities -->
+  <style>
+  .future{display:grid;gap:clamp(28px,5vw,60px);grid-template-columns:minmax(0,1fr)}
+  @media(min-width:900px){.future{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+  .cols2{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+  @media(min-width:620px){.cols2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+  .cols2 h3{font:600 13px Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid var(--lg);color:var(--lg)}
+  .cols2 .plan h3{color:#fff;border-color:#fff}
+  .cols2 ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:15.5px}
+  .cols2 li{display:grid;gap:2px}
+  .cols2 .plan li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px}
+  .cols2 li small{color:#b8c9c2;font-size:13px}
+  .lbl{flex:none;font:600 11px Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:#fff;color:#000;border-radius:3px;padding:2px 7px}
+  </style>
+  <div class="sec blk" id="dashSlot">
+    <div class="wrap future">
+      <div class="rv">
+        <span class="kicker">What's next</span>
+        <h2 class="h2">The Investor Radar dashboard is in the works.</h2>
+        <p class="intro" style="color:#e5ece9">One place to screen rentals in your markets against your buy box. Everything on the right marked Planned is not available yet; buy box members hear first when it opens.</p>
+        <a class="btn lgt" href="#get-started" data-entry="dashboard">Get first access</a>
+      </div>
+      <div class="cols2 rv">
+        <div><h3>Available now</h3><ul>
+          <li>DSCR loan calculator<small>Free, no sign-up</small></li>
+          <li>Buy box sign-up<small>Free, never sold or shared</small></li>
+          <li>Articles and one-page guides<small>Free</small></li>
+          <li>Talk with a licensed loan officer about financing<small>Optional, when you ask</small></li>
+        </ul></div>
+        <div class="plan"><h3>Planned</h3><ul>
+          <li>Weekly Investor Radar email<span class="lbl">Planned</span></li>
+          <li>Deal previews matched to your buy box<span class="lbl">Planned</span></li>
+          <li>Investor Radar dashboard<span class="lbl">Planned</span></li>
+          <li>City and ZIP pages for each market<span class="lbl">Planned</span></li>
+          <li>Rental cash flow and more calculators<span class="lbl">Planned</span></li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="wrap"><span class="note">Planned items are labeled without dates on purpose. No listing data, rates or APRs on the site until data rights are confirmed in writing and Nicole approves the rate display. [PENDING – Nicole: OK to list the weekly email as Planned?]</span></div>
+  </div>
+
+  <!-- 9. FAQ -->
+  <style>
+  .faqwrap{max-width:880px}
+  .faq details{border-bottom:1px solid #cfdcd6;padding:16px 0}
+  .faq details:first-of-type{border-top:2px solid #000}
+  .faq summary{font:600 18px Poppins,sans-serif;cursor:pointer;min-height:32px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font:400 26px/1 Anton,Impact,sans-serif;color:var(--dg)}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{margin:10px 0 0;max-width:46em}
+  .faq h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(34px,5vw,54px);line-height:1.04;margin:0 0 24px}
+  </style>
+  <div class="sec" id="faq">
+    <div class="wrap faqwrap faq rv" id="homeFaq"></div>
+  </div>
+
+  <!-- 10. Lead capture -->
+  <style>
+  .cta-sec{background:var(--dg);color:#fff;position:relative;overflow:hidden}
+  .cta-sec::before{content:"";position:absolute;right:-12%;top:-30%;width:min(70vw,820px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,rgba(145,179,167,.14) 0 1px,transparent 1px 64px);pointer-events:none}
+  .cta-grid{position:relative;display:grid;gap:clamp(28px,5vw,60px);grid-template-columns:minmax(0,1fr)}
+  @media(min-width:940px){.cta-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+  .cta-sec .h2{font-size:clamp(38px,5.6vw,64px);max-width:14ch}
+  .cta-sec .intro{color:#eaf2ef}
+  .cta-points{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px;font-size:16px}
+  .cta-points li{padding-left:28px;position:relative}
+  .cta-points li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:2px;background:var(--lg)}
+  .formcard{background:#fff;color:#000;border-radius:12px;padding:clamp(20px,3vw,32px);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+  .formcard .note{color:#3b2d00}
+  .finance{border-top:1px solid rgba(255,255,255,.25);padding-top:18px;font-size:14.5px;color:#dce8e3}
+  .finance h3{font-size:16px;color:#fff;margin:0 0 6px}
+  .finance p{margin:0}
+  </style>
+  <div class="sec cta-sec" id="get-started">
+    <div class="wrap cta-grid">
+      <div class="rv">
+        <span class="kicker">Start here</span>
+        <h2 class="h2">Your next investment starts with your buy box.</h2>
+        <p class="intro">Tell us what you're looking for, and sign up to receive Investor Radar updates as the platform rolls out.</p>
+        <ul class="cta-points">
+          <li>About a minute to start. Add details on the next screen if you like.</li>
+          <li>Every box is optional, and each one is separate.</li>
+          <li>Change your buy box or unsubscribe from any email.</li>
+        </ul>
+        <div class="finance" id="homeLO"></div>
+      </div>
+      <div class="formcard" id="homeStep1"></div>
+    </div>
   </div>
 </section>
+
 
 <!-- ================= BUY BOX ================= -->
 <style>
@@ -604,9 +834,9 @@ function marketOptions(){
      <option value="${k}/other">Somewhere else in ${esc(m.label)}</option>`).join("");
 }
 const metroOf = v => String(v || "").split("/")[0] || SETTINGS.lo.markets[0];
-function step1HTML(id){
+function step1HTML(id, heading = "Get deals that fit your buy box"){
   return `<form id="${id}" novalidate>
-    <h2 style="font-size:22px">Get deals that fit your buy box</h2>
+    <h2 style="font-size:22px">${esc(heading)}</h2>
     <label class="f">First name<input type="text" name="first_name" autocomplete="given-name" required><span class="err">Enter your first name.</span></label>
     <label class="f">Email<input type="email" name="email" autocomplete="email" required><span class="err">Enter a valid email.</span></label>
     <label class="f">Main market<select name="main_market" required>${marketOptions()}</select><span class="err">Choose your main market.</span></label>
@@ -893,7 +1123,7 @@ function renderLO(){
     <p>This site is for information only and is not a commitment to lend. Loans are subject to credit approval. Information is subject to change. Calculator results are estimates only, not a loan offer. ${esc(S.poweredBy.company)} is not affiliated with or acting on behalf of HUD, FHA, VA or USDA. <span class="pend">[PENDING – Nicole: exact disclaimer wording, matched to the winningwithwade.com footer]</span></p>
     <div class="sml"><b>Texas consumer complaint notice (SML)</b><br><span class="pend">[PENDING – Nicole: exact Texas Department of Savings and Mortgage Lending complaint notice, as on the winningwithwade.com footer. Shown on every page.]</span></div>
     <p>© ${new Date().getFullYear()} ${esc(S.name)}.</p>`;
-  $("#homeLO").innerHTML = `<h3>Financing questions?</h3><p>Loans behind ${esc(S.name)} come from ${esc(LO.fullName)}, ${esc(LO.title)} at ${esc(S.poweredBy.company)} (NMLS #${esc(LO.nmls)}). Check the box in the sign-up form to talk with ${esc(LO.teamName)} about financing.</p><div class="video" style="margin:10px 0;aspect-ratio:16/9;font-size:13px">Short "meet the team" video slot<br>[PENDING – Madison/Wade: video]</div><a class="btn blk" href="#buy-box">Start my buy box</a>`;
+  $("#homeLO").innerHTML = `<h3>Financing questions?</h3><p>Loans behind ${esc(S.name)} come from ${esc(LO.fullName)}, ${esc(LO.title)} at ${esc(S.poweredBy.company)} (NMLS #${esc(LO.nmls)}). Check the box in the form to talk with ${esc(LO.teamName)} about financing.</p>`;
   $("#moreTiles").innerHTML = links.filter(l => l[2] === "more").map(([t,u]) => `<div class="tile"><h3>${esc(t)}</h3><p style="margin:0">${u} · Phase 1 · not in this prototype</p></div>`).join("") +
     `<div class="tile"><h3>Rental cash flow calculator</h3><p style="margin:0">/calculators/rental-cash-flow · Phase 1 · not in this prototype</p></div>
      <div class="tile"><h3>/licensing</h3><p style="margin:0">Every state license by type and number, with each state's required statement (NH, NY, RI, SC, CA have specific wording). [PENDING – Nicole: license list]</p></div>`;
@@ -952,10 +1182,10 @@ function bindGuide(id){
 
 /* ============ HOME EXTRAS: strategies, comparison, FAQ (draft copy, PENDING Madison/Nicole) ============ */
 const STRATS = [
-  ["long-term-rental","Long-term rentals","Cash-flowing single-family and small multifamily you hold for years."],
-  ["brrrr","BRRRR","Buy, rehab, rent and refinance. See whether the rent supports the refinance."],
-  ["short-term-rental","Short-term rentals","Screen markets and properties for a furnished-rental plan."],
-  ["fix-and-flip","Fix and flip","Find light-rehab properties and plan the exit before you buy."]
+  ["long-term-rental","Long-term rentals","Cash-flowing single-family and small multifamily you hold for years.","Start a long-term rental buy box"],
+  ["brrrr","BRRRR","Buy, rehab, rent and refinance. See whether the rent supports the refinance.","Start a BRRRR buy box"],
+  ["short-term-rental","Short-term rentals","Screen markets and properties for a furnished-rental plan.","Start a short-term rental buy box"],
+  ["fix-and-flip","Fix and flip","Find light-rehab properties and plan the exit before you buy.","Start a fix-and-flip buy box"]
 ];
 const CMP = [
   ["DSCR and rental cash flow calculators", "yes", "yes"],
@@ -967,7 +1197,7 @@ const CMP = [
   ["Talk with a licensed loan officer about financing", "yes", "yes"]
 ];
 const FAQ_HOME = [
-  ["Does this cost anything?", "No. The calculators, guides, weekly email and buy box are free."],
+  ["Does this cost anything?", "No. The calculator, guides and buy box are free, and so will the planned weekly email be."],
   ["Will you sell or share my information?", PROMISE],
   ["Is The Investor Radar a lender?", "No. Financing questions go to a licensed loan officer at Mpire Financial Group LLC, named with NMLS numbers in the footer."],
   ["Which areas do you cover?", "Dallas-Fort Worth to start: Dallas, Collin, Tarrant and Denton counties and their larger cities. " + SETTINGS.site.moreMarketsLine],
@@ -982,29 +1212,30 @@ const FAQ_DSCR = [
   ["Do I have to sign up to see results?", "No. Results show as soon as the required fields are filled in. Emailing a PDF or asking for a review is optional."]
 ];
 function renderExtras(){
-  $("#mkGrid").innerHTML = Object.entries(SETTINGS.markets).filter(([k,m]) => m.status === "live").map(([k,m]) =>
-    `<a class="mk" href="${esc(m.path)}"><b>${esc(m.short)}</b><span>${esc(m.label)}: ${esc(m.counties.join(", "))}</span><span class="go">See ${esc(m.short)} →</span></a>`).join("") +
-    `<div class="mk soon"><b style="color:var(--mute)">More markets</b><span>${esc(SETTINGS.site.moreMarketsLine)} Join the buy box to hear when yours opens.</span></div>`;
-  $("#stratBlocks").innerHTML = STRATS.map(([k,t,d]) => `<div class="strat"><h3>${esc(t)}</h3><p>${esc(d)}</p><a href="#buy-box" data-entry="strategy-${k}">Start a ${esc(t.toLowerCase())} buy box →</a></div>`).join("");
-  const cell = v => v === "yes" ? '<span class="y">✓ Free</span>' : v ? `<span class="soon2">${esc(v)}</span>` : '<span aria-label="Not included">–</span>';
-  $("#cmpRows").innerHTML = CMP.map(([f,a,b]) => `<tr><td>${esc(f)}</td><td>${cell(a)}</td><td>${cell(b)}</td></tr>`).join("");
+  $("#stratBlocks").innerHTML = STRATS.map(([k,t,d,cta]) => `<div class="strat"><h3>${esc(t)}</h3><p>${esc(d)}</p><a href="#get-started" data-entry="strategy-${k}">${esc(cta)} →</a></div>`).join("");
   const faq = (t, arr) => `<h2>${t}</h2>` + arr.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("") + '<span class="note">Draft FAQ copy, marked up as FAQPage structured data in the build. [PENDING – Madison: copy] [PENDING – Nicole: review]</span>';
-  $("#homeFaq").innerHTML = faq("Questions investors ask", FAQ_HOME);
+  $("#homeFaq").innerHTML = '<span class="kicker">FAQ</span>' + faq("Questions investors ask", FAQ_HOME);
   $("#dscrFaq").innerHTML = faq("DSCR calculator FAQ", FAQ_DSCR);
 }
 
 /* ============ ROUTER (#home, #buy-box, #dscr, #learn, #learn-article, #more) ============ */
 function route(){
-  let v = location.hash.replace("#","") || "home";
-  if (!document.querySelector(`[data-view="${v}"]`)) v = "home";
+  const h = location.hash.replace("#","");
+  let v = h || "home", anchor = null;
+  if (!document.querySelector(`[data-view="${v}"]`)) {
+    anchor = h && document.getElementById(h);
+    v = "home";
+  }
   document.querySelectorAll("[data-view]").forEach(s => s.hidden = s.dataset.view !== v);
   document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   if (v === "buy-box" && state.step1 && !state.step2 && $("#bbDone").hidden) showStep2();
+  document.querySelectorAll(".mnu[open]").forEach(d => d.removeAttribute("open"));
+  if (anchor && anchor.closest('[data-view="home"]')) { anchor.scrollIntoView({ block: "start" }); return; }
   window.scrollTo(0,0);
 }
 
 /* ============ INIT ============ */
-$("#homeStep1").innerHTML = step1HTML("s1home");
+$("#homeStep1").innerHTML = step1HTML("s1home", "Start your buy box");
 $("#bbStep1").innerHTML = `<div class="card" style="box-shadow:none;border:1px solid #cfdcd6">${step1HTML("s1bb")}</div>`;
 $("#bbStep2").innerHTML = step2HTML();
 document.querySelectorAll("[data-promise]").forEach(p => p.textContent = PROMISE);
@@ -1051,6 +1282,25 @@ $("#notesBtn").addEventListener("click", e => {
 
 renderLO();
 renderExtras();
+
+/* Hero motion: pause control (CSS handles reduced motion) */
+const hero = $(".hero"), pauseBtn = $("#heroPause");
+if (pauseBtn) pauseBtn.addEventListener("click", () => {
+  const p = hero.classList.toggle("paused");
+  pauseBtn.setAttribute("aria-pressed", String(p));
+  pauseBtn.textContent = p ? "Play motion" : "Pause motion";
+});
+
+/* Scroll reveal: content is visible by default; hidden only after JS marks the page ready */
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.documentElement.classList.add("rv-on");
+  const revealer = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revealer.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".rv").forEach(el => revealer.observe(el));
+}
+
+/* Markets menu: close on outside click or Escape */
+document.addEventListener("click", e => document.querySelectorAll(".mnu[open]").forEach(d => { if (!d.contains(e.target)) d.removeAttribute("open"); }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".mnu[open]").forEach(d => { d.removeAttribute("open"); d.querySelector("summary").focus(); }); });
 document.querySelectorAll("[data-entry]").forEach(a => a.addEventListener("click", () => { entry = a.dataset.entry; }));
 $("#exBtn").addEventListener("click", () => {
   const ex = { price: "300000", rent: "2400", down: "25", tax: "6000", hoa: "0", vac: "5", maint: "", mgmt: "" };
