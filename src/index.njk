@@ -789,6 +789,10 @@ footer .pend{color:#3b2d00}
 .powered{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .powered img{width:56px;height:56px;flex:none}
 .sml{border:1px solid #555;border-radius:8px;padding:10px;margin:8px 0}
+.credit{margin:4px 0 0;font-size:12px;color:#9aa29e}
+.fine .credit a{color:inherit;text-decoration:none}
+.fine .credit a:hover,.fine .credit a:focus,.fine .credit a:focus-visible{text-decoration:underline}
+.fine .credit a:focus-visible{outline:2px solid #e3ebe7;outline-offset:2px;border-radius:2px}
 </style>
 <footer class="site">
   <div class="wrap">
@@ -1134,7 +1138,8 @@ function renderLO(){
   $("#footFine").innerHTML = `<p>${esc(S.notLender)} Loans are offered by ${esc(LO.fullName)}, NMLS #${esc(LO.nmls)}, at ${esc(S.poweredBy.company)}, NMLS #${esc(S.poweredBy.nmls)}. <span class="pend">[PENDING – Nicole: "not a lender" and attribution wording]</span></p>
     <p>This site is for information only and is not a commitment to lend. Loans are subject to credit approval. Information is subject to change. Calculator results are estimates only, not a loan offer. ${esc(S.poweredBy.company)} is not affiliated with or acting on behalf of HUD, FHA, VA or USDA. <span class="pend">[PENDING – Nicole: exact disclaimer wording, matched to the winningwithwade.com footer]</span></p>
     <div class="sml"><b>Texas consumer complaint notice (SML)</b><br><span class="pend">[PENDING – Nicole: exact Texas Department of Savings and Mortgage Lending complaint notice, as on the winningwithwade.com footer. Shown on every page.]</span></div>
-    <p>© ${new Date().getFullYear()} ${esc(S.name)}.</p>`;
+    <p>© ${new Date().getFullYear()} ${esc(S.name)}.</p>
+    <p class="credit">Website by <a href="https://www.oakandalgorithm.com" rel="noopener">Oak &amp; Algorithm</a></p>`;
   $("#homeLO").innerHTML = `<h3>Financing questions?</h3><p>Loans behind ${esc(S.name)} come from ${esc(LO.fullName)}, ${esc(LO.title)} at ${esc(S.poweredBy.company)} (NMLS #${esc(LO.nmls)}). Check the box in the form to talk with ${esc(LO.teamName)} about financing.</p>`;
   $("#moreTiles").innerHTML = links.filter(l => l[2] === "more").map(([t,u]) => `<div class="tile"><h3>${esc(t)}</h3><p style="margin:0">${u} · Phase 1 · not in this prototype</p></div>`).join("") +
     `<div class="tile"><h3>Rental cash flow calculator</h3><p style="margin:0">/calculators/rental-cash-flow · Phase 1 · not in this prototype</p></div>
