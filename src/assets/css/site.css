@@ -12,13 +12,13 @@ a{color:var(--dg);text-underline-offset:2px}
 img{max-width:100%;height:auto}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 .pend{background:var(--pend);color:#3b2d00;border:1px dashed var(--pendb);border-radius:4px;padding:0 4px;font-size:.85em;font-weight:500}
-.note{display:block;background:var(--pend);border:1px dashed var(--pendb);color:#3b2d00;border-radius:8px;padding:10px 12px;font-size:14px;margin:12px 0}
+.note{display:table;max-width:72ch;background:var(--pend);border:1px dashed var(--pendb);color:#3b2d00;border-radius:4px;padding:3px 8px;font-size:11.5px;line-height:1.4;margin:10px 0;opacity:.92}
 :focus-visible{outline:3px solid #000;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Draft banner + header */
 .banner{position:sticky;top:0;z-index:50;background:#000;color:#fff;font-size:13px;padding:8px 0}
-.banner b{color:var(--lg)}
+.banner b{color:#fff}
 header.site{background:var(--dg);color:#fff;position:relative;z-index:40}
 header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding-top:12px;padding-bottom:12px}
 .logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
@@ -28,7 +28,7 @@ nav.main{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px}
 nav.main a,.mnu summary{color:#fff;text-decoration:none;padding:10px 12px;border-radius:6px;font:500 15.5px Roboto,sans-serif;min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
 nav.main a:hover,.mnu summary:hover{background:rgba(255,255,255,.1)}
 nav.main a[aria-current=page]{background:#fff;color:var(--dg)}
-nav.main a.navcta{background:var(--lg);color:#000;font:700 15.5px Poppins,sans-serif;margin-left:6px}
+nav.main a.navcta{background:#fff;color:var(--dg);font:700 15.5px Poppins,sans-serif;margin-left:6px}
 .mnu{position:relative}
 .mnu summary{list-style:none;gap:6px}
 .mnu summary::-webkit-details-marker{display:none}
@@ -76,7 +76,7 @@ details.qa pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;back
 .post h2,.post h3{font-size:19px;margin:0}
 .post p{margin:0;color:var(--mute);font-size:15px}
 .meta{font-size:13.5px;color:var(--mute)}
-.chip{display:inline-block;font:600 12px Poppins,sans-serif;background:var(--lg);color:#000;border-radius:999px;padding:2px 10px;justify-self:start}
+.chip{display:inline-block;font:600 12px Poppins,sans-serif;background:#000;color:#fff;border-radius:999px;padding:2px 10px;justify-self:start}
 .chip.draft{background:var(--pend);border:1px dashed var(--pendb)}
 .chip.ok{background:var(--dg);color:#fff}
 
@@ -94,7 +94,7 @@ details.qa pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;back
 .video{position:relative;aspect-ratio:16/9;background:#000;color:#fff;border-radius:10px;overflow:hidden;margin:18px 0;display:grid;place-items:center;text-align:center;padding:10px}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .body img{border-radius:8px}
-.body blockquote{margin:16px 0;padding:6px 16px;border-left:4px solid var(--lg)}
+.body blockquote{margin:16px 0;padding:6px 16px;border-left:4px solid var(--dg)}
 .body table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}
 .body th,.body td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
 .tile{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff;margin:20px 0}
@@ -109,10 +109,10 @@ details.qa pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;back
 
 /* Footer */
 footer.site{background:#000;color:#fff;padding:30px 0 22px;font-size:14.5px;line-height:1.55;margin-top:40px}
-footer.site a{color:var(--lg)}
+footer.site a{color:#fff}
 footer .grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:820px){footer .grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr)}}
-footer h2{font-size:16px;color:var(--lg);margin:0 0 .5em}
+footer h2{font-size:16px;color:#fff;margin:0 0 .5em}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 footer .pend{color:#3b2d00}
 footer .shot{width:76px;height:76px;font-size:10px}

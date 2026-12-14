@@ -11,7 +11,7 @@ marketKey: dfw
   <span class="chip">Market</span>
   <h1 style="margin-top:10px">{{ M.label }}</h1>
   <p>{{ summary }}</p>
-  <p style="margin-top:16px"><a class="btn" href="/?market={{ marketKey }}&src={{ marketKey }}-page#buy-box" style="background:var(--lg);border-color:var(--lg);color:#000">Start my {{ M.short }} buy box</a></p>
+  <p style="margin-top:16px"><a class="btn" href="/?market={{ marketKey }}&src={{ marketKey }}-page#buy-box" style="background:#fff;border-color:#fff;color:var(--dg)">Start my {{ M.short }} buy box</a></p>
   {%- if settings.site.draft %}<span class="note">Market page template: every market gets one at /{key}/, built from the settings file. Phase 2 adds /dfw/{city} and /dfw/zip/{zip} pages and a market snapshot (median rent, share meeting DSCR 1.00), once data rights are confirmed in writing. [PENDING – Madison: market copy]</span>{% endif %}
 </div></div>
 
@@ -34,7 +34,7 @@ marketKey: dfw
   <div class="tile" style="background:var(--dg);color:#fff;border:0">
     <h2 style="margin-top:0;color:#fff;font-size:22px">Run the numbers on a {{ M.short }} rental</h2>
     <p>Payment, DSCR the lender way, and the most the rent can carry at DSCR 1.00. No sign-up needed.</p>
-    <a class="btn" href="/#dscr" style="background:var(--lg);border-color:var(--lg);color:#000">Open the DSCR calculator</a>
+    <a class="btn" href="/#dscr" style="background:#fff;border-color:#fff;color:var(--dg)">Open the DSCR calculator</a>
   </div>
 
   {%- set mposts = [] %}{% for p in posts %}{% if p.data.market == marketKey or p.data.market == "general" %}{% set mposts = (mposts.push(p), mposts) %}{% endif %}{% endfor %}
