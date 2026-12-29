@@ -1,0 +1,130 @@
+---
+title: "Rental cash flow calculator"
+summary: "Estimate monthly cash flow, cap rate, cash-on-cash, gross rent multiplier and the 1% rule for a rental property. Free, no sign-up."
+permalink: /calculators/rental-cash-flow/
+layout: layouts/base.njk
+---
+<style>
+.rcf{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.rcf{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}.rcf .out{position:sticky;top:60px}}
+.rcf fieldset{border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 14px}
+.rcf legend{font:700 16px Poppins,sans-serif;padding:0 6px}
+.rcf select{display:block;width:100%;font:16px Roboto,sans-serif;padding:11px 12px;min-height:46px;border:1.5px solid #6b7c75;border-radius:8px;background:#fff;color:#000;margin-top:6px}
+.tip{display:block;font-weight:400;font-size:13.5px;line-height:1.45;color:var(--mute);margin-top:4px}
+.out{border:2px solid var(--dg);border-radius:12px;overflow:hidden;background:#fff}
+.out>h2{margin:0;background:var(--dg);color:#fff;padding:14px 18px;font-size:20px}
+.out .in{padding:18px}
+.hero-n{font:400 clamp(44px,7vw,64px)/1 Anton,Impact,sans-serif;color:var(--dg);margin:4px 0 2px}
+.hero-n.neg{color:#b00020}
+.k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:16px 0}
+.k div{background:#fff;padding:12px 14px}
+.k b{display:block;font:400 28px/1.1 Anton,Impact,sans-serif;color:#000}
+.k span{font-size:13.5px;line-height:1.35;color:var(--mute);display:block;margin-top:4px}
+.out table{width:100%;border-collapse:collapse;font-size:15px}
+.out td{padding:8px 0;border-bottom:1px solid var(--line)}
+.out td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.out tr.t td{font-weight:700;border-bottom:0}
+.disc{background:#000;color:#fff;padding:12px 18px;font-size:14px}
+</style>
+<div class="page-head"><div class="wrap">
+  <h1>Rental cash flow calculator</h1>
+  <p>See what a rental could leave you each month after the mortgage, taxes, insurance, vacancy and upkeep. No sign-up needed.</p>
+</div></div>
+<div class="band"><div class="wrap">
+  {%- if settings.site.draft %}<span class="note">New calculator. [PENDING – calc.js match] [PENDING – Nicole: review of the calculator and disclaimer]</span>{% endif %}
+  <div class="rcf">
+    <form id="rcf" novalidate autocomplete="off">
+      <p style="margin-top:0"><button type="button" class="btn alt" id="ex">Fill in a sample property</button> <span class="tip" style="display:inline">Fills everything except the rate.</span></p>
+      <fieldset><legend>1. The property</legend>
+        <div class="row2">
+          <label class="f">Purchase price ($)<input type="text" inputmode="decimal" name="price" placeholder="e.g. 300,000"></label>
+          <label class="f">Monthly rent ($)<input type="text" inputmode="decimal" name="rent" placeholder="e.g. 2,400"></label>
+          <label class="f">Closing costs ($)<input type="text" inputmode="decimal" name="closing" placeholder="0"></label>
+          <label class="f">Upfront repairs ($)<input type="text" inputmode="decimal" name="rehab" placeholder="0"></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>2. The loan</legend>
+        <div class="row2">
+          <label class="f">Down payment (%)<input type="text" inputmode="decimal" name="down" value="25"><span class="tip">Starting assumption. Enter 100 for a cash purchase.</span></label>
+          <label class="f">Loan term<select name="term"><option value="30">30 years</option><option value="40">40 years</option><option value="25">25 years</option><option value="20">20 years</option><option value="15">15 years</option></select></label>
+        </div>
+        <label class="f">Interest rate (%)<input type="text" inputmode="decimal" name="rate" placeholder="Enter your rate"><span class="tip">Enter the rate you were quoted or want to test. We don't fill this in.</span></label>
+      </fieldset>
+      <fieldset><legend>3. Yearly and monthly costs</legend>
+        <div class="row2">
+          <label class="f">Property taxes, per year ($)<input type="text" inputmode="decimal" name="tax" placeholder="e.g. 6,000"><span class="tip">Include any MUD or PID. <a href="/learn/mud-and-pid-tax/">What are those?</a></span></label>
+          <label class="f">Insurance, per year ($)<input type="text" inputmode="decimal" name="ins" placeholder="Fills from price"><span class="tip">Starts at 0.744% of the price until you type your own quote.</span></label>
+          <label class="f">HOA, per month ($)<input type="text" inputmode="decimal" name="hoa" placeholder="0"></label>
+          <label class="f">Vacancy (% of rent)<input type="text" inputmode="decimal" name="vac" value="5"><span class="tip">Starting assumption</span></label>
+          <label class="f">Maintenance (% of rent)<input type="text" inputmode="decimal" name="maint" placeholder="0"></label>
+          <label class="f">Management (% of rent)<input type="text" inputmode="decimal" name="mgmt" placeholder="0"></label>
+        </div>
+      </fieldset>
+    </form>
+    <div class="out" aria-live="polite">
+      <h2>Your estimate</h2>
+      <div class="in" id="empty"><p style="margin:0">Enter the price, rent, taxes and your interest rate to see results.</p></div>
+      <div id="res" hidden>
+        <div class="in">
+          <span class="tip" style="margin:0">Monthly cash flow</span>
+          <div class="hero-n" id="cf"></div>
+          <div class="k">
+            <div><b id="coc"></b><span>Cash-on-cash (yearly cash flow ÷ cash in)</span></div>
+            <div><b id="cap"></b><span>Cap rate (yearly NOI ÷ price)</span></div>
+            <div><b id="grm"></b><span>Gross rent multiplier (price ÷ yearly rent)</span></div>
+            <div><b id="one"></b><span id="oneT"></span></div>
+            <div><b id="dscr"></b><span>DSCR, the lender way (rent ÷ full payment)</span></div>
+            <div><b id="cash"></b><span>Cash needed: down payment, closing costs, repairs</span></div>
+          </div>
+          <table aria-label="Monthly breakdown"><tbody id="rows"></tbody></table>
+        </div>
+        <div class="disc"><b>Estimates only.</b> Not a loan offer, and not a prediction of what a property will earn. Final loan terms depend on underwriting.{% if settings.site.draft %} <span class="pend">[PENDING – Nicole: disclaimer wording]</span>{% endif %}</div>
+      </div>
+    </div>
+  </div>
+  <h2>How each number is figured</h2>
+  <ul>
+    <li><b>NOI (net operating income):</b> rent minus vacancy, taxes, insurance, HOA, maintenance and management. It leaves out the loan.</li>
+    <li><b>Cash flow:</b> NOI minus the loan's principal and interest.</li>
+    <li><b>1% rule check:</b> monthly rent divided by price. It's a quick screen, not a pass or fail on the deal.</li>
+    <li><b>DSCR:</b> lenders compare the full rent to principal, interest, taxes, insurance and HOA. They don't subtract vacancy or upkeep, so a property can clear 1.00 and still have negative cash flow.</li>
+  </ul>
+  <p><a class="btn alt" href="/#dscr">Open the DSCR calculator</a> <a class="btn" href="/#get-started">Start my buy box</a></p>
+</div></div>
+<script>
+(() => {
+  const f = document.getElementById("rcf"), el = id => document.getElementById(id);
+  const num = v => { const s = String(v).replace(/[$,%\s]/g, ""); return s === "" || !isFinite(s) || Number(s) < 0 ? null : Number(s); };
+  const money = v => (v < 0 ? "−$" : "$") + Math.abs(Math.round(v)).toLocaleString("en-US");
+  const pct = (v, d = 1) => (v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(d) + "%";
+  function calc(i) {
+    const loan = i.price * (1 - i.down / 100), r = i.rate / 1200, n = i.term * 12;
+    const pi = loan <= 0 ? 0 : r === 0 ? loan / n : loan * r / (1 - Math.pow(1 + r, -n));
+    const tax = i.tax / 12, ins = i.ins / 12, vac = i.rent * i.vac / 100, maint = i.rent * i.maint / 100, mgmt = i.rent * i.mgmt / 100;
+    const noi = i.rent - vac - tax - ins - i.hoa - maint - mgmt, cf = noi - pi;
+    const cash = i.price * i.down / 100 + i.closing + i.rehab, pitia = pi + tax + ins + i.hoa;
+    return { pi, tax, ins, vac, maint, mgmt, noi, cf, cash, coc: cash > 0 ? cf * 12 / cash : NaN, cap: noi * 12 / i.price, grm: i.price / (i.rent * 12), one: i.rent / i.price, dscr: loan > 0 ? i.rent / pitia : NaN };
+  }
+  let insTouched = false;
+  function run() {
+    const g = k => num(f.elements[k].value), i = { term: Number(f.elements.term.value) };
+    for (const k of ["price", "rent", "rate", "tax", "ins"]) i[k] = g(k);
+    for (const k of ["closing", "rehab", "down", "hoa", "vac", "maint", "mgmt"]) i[k] = g(k) ?? 0;
+    if (!insTouched) { f.elements.ins.value = i.price ? (Math.round(i.price * .744) / 100).toFixed(2) : ""; i.ins = g("ins"); }
+    if (i.down === 100) i.rate = i.rate ?? 0;
+    const ok = i.price > 0 && i.rent > 0 && i.rate !== null && i.tax !== null && i.ins !== null && i.down <= 100;
+    el("empty").hidden = ok; el("res").hidden = !ok; if (!ok) return;
+    const o = calc(i);
+    el("cf").textContent = money(o.cf); el("cf").classList.toggle("neg", Math.round(o.cf) < 0);
+    el("coc").textContent = isFinite(o.coc) ? pct(o.coc) : "n/a"; el("cap").textContent = pct(o.cap); el("grm").textContent = o.grm.toFixed(1);
+    el("one").textContent = pct(o.one, 2); el("oneT").textContent = "1% rule check: " + (o.one >= .01 ? "rent is 1% of price or more" : "rent is under 1% of price");
+    el("dscr").textContent = isFinite(o.dscr) ? o.dscr.toFixed(2) : "No loan"; el("cash").textContent = money(o.cash);
+    el("rows").innerHTML = [["Rent", i.rent], ["Vacancy", -o.vac], ["Property taxes", -o.tax], ["Insurance", -o.ins], ["HOA", -i.hoa], ["Maintenance", -o.maint], ["Management", -o.mgmt], ["Principal and interest", -o.pi]]
+      .filter(x => x[1] !== 0).map(([t, v]) => `<tr><td>${t}</td><td>${money(v)}</td></tr>`).join("") + `<tr class="t"><td>Monthly cash flow</td><td>${money(o.cf)}</td></tr>`;
+  }
+  f.addEventListener("input", e => { if (e.target.name === "ins") insTouched = e.target.value.trim() !== ""; run(); });
+  f.addEventListener("submit", e => e.preventDefault());
+  el("ex").addEventListener("click", () => { const x = { price: "300000", rent: "2400", closing: "9000", rehab: "", down: "25", rate: "", tax: "6000", hoa: "", vac: "5", maint: "5", mgmt: "8" }; for (const k in x) f.elements[k].value = x[k]; insTouched = false; run(); f.elements.rate.focus(); });
+  window.__RCF = { calc }; run();
+})();
+</script>

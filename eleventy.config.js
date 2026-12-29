@@ -51,7 +51,7 @@ export default function (eleventyConfig) {
         datePublished: iso(d.date), dateModified: iso(d.updated || d.date), author: { "@id": abs("/#lo") },
         publisher: { "@type": "Organization", name: S.name, url: S.url, logo: abs("/assets/img/badge.webp") },
         mainEntityOfPage: url, image: (d.image || d.og_image) ? abs(d.image || d.og_image) : undefined, about: d.focus_question || undefined },
-      { "@type": "Person", "@id": abs("/#lo"), name: LO.fullName, jobTitle: LO.title, url: abs("/#more"),
+      { "@type": "Person", "@id": abs("/#lo"), name: LO.fullName, jobTitle: LO.title, url: abs("/about/"),
         identifier: { "@type": "PropertyValue", propertyID: "NMLS ID", value: LO.nmls },
         worksFor: { "@type": "Organization", name: S.poweredBy.company, identifier: { "@type": "PropertyValue", propertyID: "NMLS ID", value: S.poweredBy.nmls } } },
       { "@type": "BreadcrumbList", itemListElement: [
