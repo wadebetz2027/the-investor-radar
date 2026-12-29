@@ -7,9 +7,10 @@
           <li class="soon">Additional markets planned</li>
         </ul>
       </details>
-      <a href="/#dscr">DSCR Calculator</a>
+      <a href="/calculators/"{% if page.url and page.url.startsWith('/calculators/') %} aria-current="page"{% endif %}>Calculators</a>
       <a href="/learn/"{% if page.url and page.url.startsWith('/learn/') %} aria-current="page"{% endif %}>Learn</a>
       <a href="/guides/"{% if page.url and page.url.startsWith('/guides/') %} aria-current="page"{% endif %}>Guides</a>
+      <a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
       <a href="/#get-started" class="navcta">Start My Buy Box</a>
     </nav>
   </div>
