@@ -21,7 +21,7 @@ ogType: article
   <div class="author">
     <div class="shot" role="img" aria-label="{{ LO.fullName }}">{% if LO.headshot %}<img src="{{ LO.headshot }}" alt="">{% else %}HEADSHOT PENDING{% endif %}</div>
     <div><b>{{ LO.fullName }}</b>, {{ LO.title }}, NMLS #{{ LO.nmls }}<br>
-    <span class="meta">Published {{ date | niceDate }}{% if updated %} · Updated {{ updated | niceDate }}{% endif %} · {{ content | readingTime }} min read · <a href="/#more">About {{ LO.firstName }}</a></span></div>
+    <span class="meta">Published {{ date | niceDate }}{% if updated %} · Updated {{ updated | niceDate }}{% endif %} · {{ content | readingTime }} min read · <a href="/about/">About {{ LO.firstName }}</a></span></div>
   </div>
 
   {%- if key_takeaways and key_takeaways.length %}
@@ -39,7 +39,7 @@ ogType: article
   {%- if related_calculator and related_calculator != "none" %}
   <div class="tile"><h2 style="margin-top:0;font-size:20px">Run the numbers</h2>
     {%- if related_calculator == "dscr" %}<p>See the payment, DSCR the way lenders figure it, and the most the rent can carry at DSCR 1.00.</p><a class="btn" href="/#dscr">Open the DSCR calculator</a>
-    {%- else %}<p>Monthly cash flow, cash-on-cash and cash to close. <span class="pend">Coming in Phase 1</span></p><a class="btn alt" href="/#more">Rental cash flow calculator</a>{% endif %}
+    {%- else %}<p>Monthly cash flow, cap rate, cash-on-cash and cash needed, with every cost on one page.</p><a class="btn" href="/calculators/rental-cash-flow/">Open the rental cash flow calculator</a>{% endif %}
   </div>
   {%- endif %}
 

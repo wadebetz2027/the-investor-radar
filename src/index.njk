@@ -73,7 +73,6 @@ nav.main a.navcta:hover{filter:brightness(1.06);background:var(--acc)}
   <div class="wrap">
     <a class="logo" href="#home" aria-label="The Investor Radar home">
       <img src="/assets/img/badge.webp" width="82" height="82" alt="The Investor Radar">
-      <small>Draft raster from Brand Guide.<br>SVG and favicon PENDING Madison</small>
     </a>
     <nav class="main" aria-label="Main">
       <details class="mnu"><summary>Markets</summary>
@@ -351,7 +350,7 @@ nav.main a.navcta:hover{filter:brightness(1.06);background:var(--acc)}
         <h2 class="h2">Debt Service Coverage Ratio, the way lenders figure it.</h2>
         <p class="intro">DSCR lenders divide the monthly rent by the full monthly payment: principal, interest, taxes, insurance and HOA. Enter a property and your own rate to see the payment, the lender's DSCR beside the investor-style net operating income (NOI) version, and the most the rent can carry at DSCR 1.00. Results show right away, no sign-up needed.</p>
         <div class="ctas"><a class="btn lgt" href="#dscr">Open the DSCR calculator</a></div>
-        <p style="margin:18px 0 0;font-size:14px;color:#d4e3dd">Rental cash flow calculator: planned.</p>
+        <p style="margin:18px 0 0;font-size:14px;color:#d4e3dd">Want the investor view? <a href="/calculators/rental-cash-flow/" style="color:#fff">Open the rental cash flow calculator</a>.</p>
       </div>
       <div class="eqbox rv" aria-label="Worked example with made-up numbers">
         <div class="row">
@@ -446,7 +445,7 @@ nav.main a.navcta:hover{filter:brightness(1.06);background:var(--acc)}
       </div>
       <div class="cols2 rv">
         <div><h3>Available now</h3><ul>
-          <li>DSCR loan calculator<small>Free, no sign-up</small></li>
+          <li>DSCR and rental cash flow calculators<small>Free, no sign-up</small></li>
           <li>Buy box sign-up<small>Free, never sold or shared</small></li>
           <li>Articles and one-page guides<small>Free</small></li>
           <li>Talk with a licensed loan officer about financing<small>Optional, when you ask</small></li>
@@ -456,7 +455,7 @@ nav.main a.navcta:hover{filter:brightness(1.06);background:var(--acc)}
           <li>Deal previews matched to your buy box<span class="lbl">Planned</span></li>
           <li>Investor Radar dashboard<span class="lbl">Planned</span></li>
           <li>City and ZIP pages for each market<span class="lbl">Planned</span></li>
-          <li>Rental cash flow and more calculators<span class="lbl">Planned</span></li>
+          <li>More calculators<span class="lbl">Planned</span></li>
         </ul></div>
       </div>
     </div>
@@ -662,6 +661,10 @@ body.hide-notes details.qa{display:none}
             <input type="text" inputmode="decimal" id="rate" name="rate" value="" placeholder="Enter your rate">
             <span class="tip">Enter the rate you were quoted or want to test. We don't fill this in.</span>
           </label>
+          <label class="f">Target DSCR<span class="assume">Starting assumption</span>
+            <input type="text" inputmode="decimal" id="target" name="target" value="1.00">
+            <span class="tip">Used for "Rent needed." 1.00 means the rent covers the full payment exactly. Lender requirements vary.</span>
+          </label>
         </fieldset>
         <fieldset>
           <legend><span class="step-h"><b>3</b>Taxes, insurance, HOA</span></legend>
@@ -723,6 +726,11 @@ body.hide-notes details.qa{display:none}
               <div class="sub" id="oMaxSub">Estimate, same rate and term</div>
             </div>
             <div class="kpi wide">
+              <div class="lab">Rent needed for a <span id="oTarget"></span> DSCR</div>
+              <div class="val" id="oNeed"></div>
+              <div class="sub" id="oNeedSub"></div>
+            </div>
+            <div class="kpi wide">
               <div class="lab">Where the rent goes each month</div>
               <div class="rentbar" id="rentBar" role="img"></div>
               <div class="rentkey" id="rentKey"></div>
@@ -740,7 +748,7 @@ body.hide-notes details.qa{display:none}
           </div>
           <div class="disc" role="note"><b>Estimates only.</b> This is not a loan offer. Final terms depend on underwriting. <span class="pend" style="color:#3b2d00">[PENDING – Nicole: disclaimer wording]</span></div>
           <div class="formula">
-            Formulas used <span class="pend">[PENDING – calc.js match]</span>: Loan = price × (1 − down %). P&amp;I = standard amortizing payment at the entered rate and term. PITIA = P&amp;I + taxes ÷ 12 + insurance ÷ 12 + HOA. Lender DSCR = rent ÷ PITIA. NOI = rent × (1 − vacancy %) − taxes − insurance − HOA − maintenance − management, monthly × 12; NOI DSCR = NOI ÷ (P&amp;I × 12). Max loan at DSCR 1.00 = loan whose P&amp;I equals rent − taxes − insurance − HOA, at the same rate and term.
+            Formulas used <span class="pend">[PENDING – calc.js match]</span>: Loan = price × (1 − down %). P&amp;I = standard amortizing payment at the entered rate and term. PITIA = P&amp;I + taxes ÷ 12 + insurance ÷ 12 + HOA. Lender DSCR = rent ÷ PITIA. NOI = rent × (1 − vacancy %) − taxes − insurance − HOA − maintenance − management, monthly × 12; NOI DSCR = NOI ÷ (P&amp;I × 12). Max loan at DSCR 1.00 = loan whose P&amp;I equals rent − taxes − insurance − HOA, at the same rate and term. Rent needed = target DSCR × PITIA.
           </div>
           <div class="cta">
             <button type="button" class="btn alt" id="pdfBtn" aria-expanded="false" aria-controls="pdfBox">Email me this analysis (PDF)</button>
@@ -779,6 +787,7 @@ footer .grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:820px){footer .grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr)}}
 .lo{display:flex;gap:14px;align-items:flex-start}
 .shot{width:76px;height:76px;border-radius:50%;background:var(--dg);display:grid;place-items:center;text-align:center;font-size:10px;line-height:1.2;flex:none;padding:6px;color:#fff}
+.shot:has(img){padding:0;overflow:hidden}.shot img{width:100%;height:100%;object-fit:cover;display:block}
 footer h2{font-size:16px;color:var(--acc)}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 footer .pend{color:#3b2d00}
@@ -1048,13 +1057,14 @@ function dscrCalc(i){
   const noiDscr = pi > 0 ? (noiM*12)/(pi*12) : NaN;
   const maxPi = i.rent - tax - ins - hoa;
   const maxLoan = maxPi <= 0 ? 0 : (r === 0 ? maxPi*n : maxPi*(1 - Math.pow(1+r,-n))/r);
-  return { loan, pi, tax, ins, hoa, pitia, dscr, noiAnnual: noiM*12, noiDscr, maxLoan, maxPi };
+  const rentNeeded = i.target > 0 ? i.target * pitia : NaN;
+  return { rentNeeded, loan, pi, tax, ins, hoa, pitia, dscr, noiAnnual: noiM*12, noiDscr, maxLoan, maxPi };
 }
 const money = (v, d=0) => (v < 0 ? "−$" : "$") + Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 let insTouched = false, lastCalc = null;
 function readCalc(){
   const g = id => num($("#"+id).value);
-  return { price:g("price"), rent:g("rent"), down:g("down") ?? 0, rate:g("rate"), term:Number($("#term").value), tax:g("tax"), ins:g("ins"), hoa:g("hoa") ?? 0, vac:g("vac") ?? 0, maint:g("maint") ?? 0, mgmt:g("mgmt") ?? 0 };
+  return { price:g("price"), rent:g("rent"), down:g("down") ?? 0, rate:g("rate"), term:Number($("#term").value), tax:g("tax"), ins:g("ins"), hoa:g("hoa") ?? 0, vac:g("vac") ?? 0, maint:g("maint") ?? 0, mgmt:g("mgmt") ?? 0, target:g("target") || 1 };
 }
 function runCalc(){
   const i = readCalc();
@@ -1069,6 +1079,9 @@ function runCalc(){
   $("#oPitia").textContent = money(o.pitia, 2);
   $("#oMax").textContent = money(o.maxLoan);
   $("#oMaxSub").textContent = o.maxPi <= 0 ? "Taxes, insurance and HOA already exceed the rent" : "Estimate, same rate and term";
+  const need = Math.ceil(o.rentNeeded), gap = need - i.rent;
+  $("#oTarget").textContent = i.target.toFixed(2); $("#oNeed").textContent = money(need) + " / month";
+  $("#oNeedSub").textContent = gap > 0 ? `Estimate. ${money(gap)} a month more than the rent you entered` : "Estimate. The rent you entered covers it";
   $("#bLoan").textContent = money(o.loan, 2); $("#bPi").textContent = money(o.pi, 2);
   $("#bTax").textContent = money(o.tax, 2); $("#bIns").textContent = money(o.ins, 2); $("#bHoa").textContent = money(o.hoa, 2);
   $("#bNoi").textContent = money(o.noiAnnual, 2);
@@ -1121,7 +1134,7 @@ function renderLO(){
       <div><b>${esc(S.name)}</b>, powered by ${esc(S.poweredBy.company)}, NMLS #${esc(S.poweredBy.nmls)}
       <span class="pend">[PENDING – Nicole: is this enough for the site name, or is a DBA needed?]</span></div></div>
     <div class="lo">
-    <div class="shot" role="img" aria-label="Headshot placeholder">${LO.headshot ? "" : "HEADSHOT PENDING"}</div>
+    <div class="shot">${LO.headshot ? `<img src="${esc(LO.headshot)}" alt="${esc(LO.fullName)}" width="76" height="76">` : "HEADSHOT PENDING"}</div>
     <div><b style="font:700 17px Poppins,sans-serif">${esc(LO.fullName)}</b><br>${esc(LO.title)}, NMLS #${esc(LO.nmls)} <span class="pend">${esc(LO.titlePending)}</span><br>
     ${esc(S.phone)}<br>
     Email: ${pend(S.email,"[PENDING – Wade: Team@WinningWithWade.com or a Radar address?]")}<br>
@@ -1131,9 +1144,9 @@ function renderLO(){
   $("#footLic").innerHTML = `<li>${esc(S.poweredBy.company)}, NMLS #${esc(S.poweredBy.nmls)}</li><li>${esc(LO.fullName)}, NMLS #${esc(LO.nmls)}</li>
     <li>${esc(LO.licensedLine)} <a href="${esc(LO.consumerAccessUrl)}" rel="noopener">See current states at NMLS Consumer Access</a></li>
     <li><a href="${esc(LO.consumerAccessUrl)}" rel="noopener">www.nmlsconsumeraccess.org</a></li>
-    <li class="eho"><svg width="40" height="40" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3 2 12h3v13h18V12h3z" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 15h10M9 19h10" stroke="#fff" stroke-width="2"/></svg>
-      <span><b>Equal Housing Opportunity</b> <span class="pend">[PENDING – Nicole: official logo file and statement text]</span></span></li>`;
-  const links = [["Licensing and disclosures","/licensing","more"],["Privacy policy","/privacy","more"],["Terms","/terms","more"],["Text message policy","/sms-policy","more"],["About","/about","more"],["Calculators","/calculators","more"],["Learn","/learn/","/learn/"],["Guides","/guides/","/guides/"]];
+    <li class="eho"><img src="/assets/img/equal-housing-lender.webp" width="64" height="63" alt="Equal Housing Lender">
+      <span><b>Equal Housing Lender</b> <span class="pend">[PENDING – Nicole: statement text]</span></span></li>`;
+  const links = [["Licensing and disclosures","/licensing","more"],["Privacy policy","/privacy","more"],["Terms","/terms","more"],["Text message policy","/sms-policy","more"],["About","/about/","/about/"],["Calculators","/calculators/","/calculators/"],["Learn","/learn/","/learn/"],["Guides","/guides/","/guides/"]];
   $("#footLinks").innerHTML = links.map(([t,u,h]) => `<li><a href="${h.startsWith("/") ? h : "#" + h}">${esc(t)}</a> <span style="color:#aaa;font-size:12px">${u}</span></li>`).join("");
   $("#footFine").innerHTML = `<p>${esc(S.notLender)} Loans are offered by ${esc(LO.fullName)}, NMLS #${esc(LO.nmls)}, at ${esc(S.poweredBy.company)}, NMLS #${esc(S.poweredBy.nmls)}. <span class="pend">[PENDING – Nicole: "not a lender" and attribution wording]</span></p>
     <p>This site is for information only and is not a commitment to lend. Loans are subject to credit approval. Information is subject to change. Calculator results are estimates only, not a loan offer. ${esc(S.poweredBy.company)} is not affiliated with or acting on behalf of HUD, FHA, VA or USDA. <span class="pend">[PENDING – Nicole: exact disclaimer wording, matched to the winningwithwade.com footer]</span></p>
@@ -1142,8 +1155,7 @@ function renderLO(){
     <p class="credit">Website by <a href="https://www.oakandalgorithm.com" rel="noopener">Oak &amp; Algorithm</a></p>`;
   $("#homeLO").innerHTML = `<h3>Financing questions?</h3><p>Loans behind ${esc(S.name)} come from ${esc(LO.fullName)}, ${esc(LO.title)} at ${esc(S.poweredBy.company)} (NMLS #${esc(LO.nmls)}). Check the box in the form to talk with ${esc(LO.teamName)} about financing.</p>`;
   $("#moreTiles").innerHTML = links.filter(l => l[2] === "more").map(([t,u]) => `<div class="tile"><h3>${esc(t)}</h3><p style="margin:0">${u} · Phase 1 · not in this prototype</p></div>`).join("") +
-    `<div class="tile"><h3>Rental cash flow calculator</h3><p style="margin:0">/calculators/rental-cash-flow · Phase 1 · not in this prototype</p></div>
-     <div class="tile"><h3>/licensing</h3><p style="margin:0">Every state license by type and number, with each state's required statement (NH, NY, RI, SC, CA have specific wording). [PENDING – Nicole: license list]</p></div>`;
+    `<div class="tile"><h3>/licensing</h3><p style="margin:0">Every state license by type and number, with each state's required statement (NH, NY, RI, SC, CA have specific wording). [PENDING – Nicole: license list]</p></div>`;
 }
 
 /* ============ LEARN + GUIDE DOWNLOAD ============ */
@@ -1282,10 +1294,10 @@ s2.addEventListener("submit", e => {
 });
 $("#skip2").addEventListener("click", showDone);
 
-["price","rent","down","rate","tax","hoa","vac","maint","mgmt"].forEach(id => $("#"+id).addEventListener("input", runCalc));
+["price","rent","down","rate","target","tax","hoa","vac","maint","mgmt"].forEach(id => $("#"+id).addEventListener("input", runCalc));
 $("#term").addEventListener("change", runCalc);
 $("#ins").addEventListener("input", () => { insTouched = $("#ins").value.trim() !== ""; runCalc(); });
-$("#checkBtn").textContent = `Have ${LO.teamName} check the real numbers`;
+$("#checkBtn").textContent = "Have our team check the real numbers";
 $("#pdfBox").innerHTML = miniForm("pdf"); bindMini($("#pdfBox"), "pdf");
 $("#checkBox").innerHTML = miniForm("check"); bindMini($("#checkBox"), "check");
 [["#pdfBtn","#pdfBox"],["#checkBtn","#checkBox"]].forEach(([b,x]) => $(b).addEventListener("click", () => { const open = $(x).hidden; $(x).hidden = !open; $(b).setAttribute("aria-expanded", String(open)); }));

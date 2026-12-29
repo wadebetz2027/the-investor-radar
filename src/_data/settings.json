@@ -35,7 +35,7 @@
     "companyNmls": "2108504",
     "licensedLine": "Licensed in 34 states.",
     "consumerAccessUrl": "https://www.nmlsconsumeraccess.org/",
-    "headshot": null,
+    "headshot": "/assets/img/wade-betz-headshot.webp",
     "bio": null,
     "email": null,
     "phone": "(469) 906-2522",
@@ -43,7 +43,7 @@
     "markets": [
       "dfw"
     ],
-    "teamName": "the Winning with Wade team",
+    "teamName": "the Investor Radar team",
     "teamNamePending": "[PENDING – Nicole: OK to name the team in consent and buttons? Financing still comes from a licensed MLO at Mpire]"
   },
   "markets": {

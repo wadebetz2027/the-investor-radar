@@ -1,0 +1,44 @@
+---
+title: "About The Investor Radar"
+summary: "Who is behind The Investor Radar, how a DSCR loan works, and how to talk with our team."
+permalink: /about/
+layout: layouts/base.njk
+---
+{%- set LO = settings.lo -%}{%- set S = settings.site -%}
+<style>
+.about{display:grid;gap:clamp(26px,5vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.about{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);align-items:start}}
+.about h2:first-child{margin-top:0}
+.about figure{margin:0}
+.about figure img{display:block;width:100%;height:auto;border-radius:12px}
+.about figcaption{font-size:14.5px;color:var(--mute);margin-top:10px}
+.about figcaption b{display:block;color:var(--ink);font:700 17px Poppins,sans-serif}
+</style>
+<div class="page-head"><div class="wrap">
+  <h1>About The Investor Radar</h1>
+  <p>Finding a rental that works on paper is easy. Finding one that still works once a lender runs the numbers is harder.</p>
+</div></div>
+<div class="band"><div class="wrap about">
+  <div>
+    {%- if S.draft %}<span class="note">Copy: Madison, Dec 16. [PENDING – Wade: approve this page, including "more than 21 years" (your Sept 30 notes say you started January 2006, so 21 years is reached January 2027) and "hundreds of DSCR loans"] [PENDING – Nicole: review]</span>{% endif %}
+    <p>{{ LO.fullName }} has been in the mortgage business for more than 21 years and has closed hundreds of DSCR loans for real estate investors. As the market shifted, he watched his investor clients struggle to find and identify the properties that actually fit their goals. That's why he built The Investor Radar.</p>
+    <p>The idea is simple. Investors define their buy box, and The Investor Radar makes it easier to spot properties that fit it, with numbers calculated the way DSCR lenders calculate them.</p>
+    <h2>How a DSCR Loan Works</h2>
+    <p>A DSCR loan lets an investor qualify mainly on the property's cash flow instead of personal income. Lenders typically look at three things:</p>
+    <ul>
+      <li>Does the property's rent cover its full monthly cost?</li>
+      <li>Do you have the assets to cover cash to close plus reserves?</li>
+      <li>Does your credit fit the lender's guidelines?</li>
+    </ul>
+    <p>Requirements vary by lender and program.</p>
+    <h2>About {{ LO.firstName }}</h2>
+    <p>{{ LO.fullName }} is a {{ LO.title }} at {{ LO.company }}. Born and raised in New Orleans, he came to Dallas in 1997 and earned his economics degree from Southern Methodist University, where he now serves on the Alumni Board.</p>
+    <div class="tile" style="background:var(--dg);color:#fff;border:0;margin-top:30px">
+      <h2 style="margin-top:0;color:#fff;font-size:22px">Talk with The Investor Radar Team</h2>
+      <p>Book time with our team to talk through your investment goals and how we can help you reach them.</p>
+      {% if LO.schedulingUrl %}<a class="btn" href="{{ LO.schedulingUrl }}" style="background:#fff;border-color:#fff;color:var(--dg)">Book a call</a>{% else %}<a class="btn" href="/#get-started" style="background:#fff;border-color:#fff;color:var(--dg)">Contact the team</a> <span class="pend">[PENDING – Wade: scheduling link, then this becomes "Book a call"]</span>{% endif %}
+    </div>
+  </div>
+  <figure><img src="/assets/img/wade-betz-about.webp" width="900" height="1125" alt="{{ LO.fullName }}">
+    <figcaption><b>{{ LO.fullName }}</b>{{ LO.title }}, NMLS #{{ LO.nmls }}</figcaption></figure>
+</div></div>

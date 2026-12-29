@@ -72,5 +72,5 @@ npm run cms        # in a second terminal; then open http://localhost:8080/admin
 
 - Turbo site ID and editor invites (Emily)
 - Kit connection for the buy box, calculator and guide forms (forms preview the Kit payload; nothing is sent yet)
-- Real articles and guides from Madison (delete the two SAMPLE files)
+- More articles and guides from Madison (delete the two SAMPLE files before launch)
 - All [PENDING] items flagged on the pages (Nicole, Wade, Madison)
