@@ -10,7 +10,7 @@ eleventyExcludeFromCollections: true
 - [DSCR loan calculator]({{ "/#dscr" | absUrl }}): payment (PITIA), DSCR the lender way (rent ÷ PITIA), max loan at DSCR 1.00, rent needed for a target DSCR
 - [Rental cash flow calculator]({{ "/calculators/rental-cash-flow/" | absUrl }}): monthly cash flow, cap rate, cash-on-cash, gross rent multiplier, 1% rule check
 - [Dallas-Fort Worth market page]({{ "/dfw/" | absUrl }}): DFW coverage, tools and articles
-- [Buy box sign-up]({{ "/#buy-box" | absUrl }}): get DFW deals matched to your criteria
+- [Buy box sign-up]({{ "/#buy-box" | absUrl }}): ZIP-level DFW market stats by email as they roll out, plus help analyzing a deal you bring
 
 ## Articles
 {% for p in collections.posts | listed %}{% if not p.data.noindex %}- [{{ p.data.title | safe }}]({{ p.url | absUrl }}): {{ (p.data.answer or p.data.summary) | safe }}

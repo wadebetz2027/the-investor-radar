@@ -100,6 +100,10 @@ This example uses round numbers and dates to show how one detail changes the cla
 
 In this example, the $70,000 rise from the purchase price to the new appraisal does not change the label. The HELOC's purpose and the age of the first mortgage decide which rules apply and when you can close.
 
+## 🏠 How a DSCR Refinance Differs
+
+The rules above are for Fannie Mae and Freddie Mac loans. DSCR loans don't follow those guidelines. A DSCR lender compares the property's rent with its full monthly payment instead of relying on your personal income, and each lender sets its own rules on cash back, liens and seasoning. Ask your lender which set of rules applies to your refinance.
+
 ## ✅ Rate and Term Refinance Checklist
 
 - Pull your current mortgage statement and write down the note date of your first mortgage.
