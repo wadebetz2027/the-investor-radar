@@ -22,7 +22,8 @@
     "email": "team@theinvestorradar.com",
     "emailPending": "[PENDING – Wade: Team@WinningWithWade.com or a Radar address?]",
     "notLender": "The Investor Radar is not a lender.",
-    "moreMarketsLine": "More markets are on the way, only in states where our loan officers are licensed."
+    "moreMarketsLine": "More markets are on the way, only in states where our loan officers are licensed.",
+    "facebookPageUrl": null
   },
   "lo": {
     "id": "lo-wade",
@@ -74,13 +75,21 @@
         "Allen"
       ],
       "priceRange": {
-        "min": null,
+        "min": 250000,
         "max": null
       },
       "key": "dfw",
       "short": "DFW",
       "path": "/dfw/",
-      "status": "live"
+      "status": "live",
+      "facebookGroupUrl": null,
+      "nextEvent": {
+        "title": null,
+        "when": null,
+        "place": null,
+        "url": null
+      },
+      "lenderLine": "He moved to Dallas in 1997, earned his economics degree from SMU and serves on its Alumni Board."
     }
   },
   "exitPartnerCalcUrl": null,
