@@ -27,6 +27,7 @@
         </ul>
       </div>
       <div>
+        {% if S.facebookPageUrl %}<p><a href="{{ S.facebookPageUrl }}" rel="noopener">The Investor Radar on Facebook</a></p>{% elif S.draft %}<p><span class="pend">[PENDING – Wade: main Investor Radar Facebook page link]</span></p>{% endif %}
         <h2>Pages</h2>
         <ul>
           <li><a href="/#more">Licensing and disclosures</a></li>

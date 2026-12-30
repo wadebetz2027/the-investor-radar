@@ -57,11 +57,17 @@ ogType: article
   </ul></section>
   {%- endif %}
 
+  {%- if category == "Deal stories" %}{% set mk = settings.markets[market] %}
+  <div class="tile"><h2 style="margin-top:0;font-size:20px">{{ "Meet us at the next local event" if mk and mk.nextEvent.title else "Want to meet other local investors?" }}</h2>
+    {%- if mk and mk.nextEvent.title %}<p><b>{{ mk.nextEvent.title }}</b>, {{ mk.nextEvent.when }}</p><a class="btn" href="{{ mk.nextEvent.url or mk.path + '#event' }}">See the event</a>
+    {%- else %}<p>We'll share the next local event here.</p><a class="btn" href="{{ mk.path + '#event' if mk else '/#market' }}">See what's coming up</a>{% endif %}</div>
+  {%- endif %}
+
   <p class="edu">Educational content, not a loan offer or financial advice. Figures are estimates. Loan terms depend on underwriting and current guidelines. Loans offered by {{ LO.fullName }}, NMLS #{{ LO.nmls }}, at {{ S.poweredBy.company }}, NMLS #{{ S.poweredBy.nmls }}. <span class="pend">[PENDING – Nicole: article disclaimer wording]</span></p>
 
   <div class="tile" style="background:var(--dg);color:#fff;border:0">
-    <h2 style="margin-top:0;color:#fff;font-size:22px">Get deals that fit your buy box</h2>
-    <p>Tell us what you buy. Free, and your buy box is never sold or shared.</p>
+    <h2 style="margin-top:0;color:#fff;font-size:22px">Get market stats for your buy box</h2>
+    <p>Tell us what you buy. We'll help you analyze any deal you bring us. Free, and your buy box is never sold or shared.</p>
     <a class="btn" href="/#buy-box" style="background:#fff;border-color:#fff;color:var(--dg)">Start my buy box</a>
   </div>
 </div>

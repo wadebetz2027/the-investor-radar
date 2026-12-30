@@ -38,7 +38,7 @@ collections:
       - { label: "Title", name: title, widget: string, hint: "Phrase it as the question an investor would ask, e.g. 'How do DSCR lenders figure rent?'" }
       - { label: "Direct answer (first paragraph)", name: answer, widget: text, hint: "2 to 4 sentences that fully answer the title on their own. Search engines and AI tools quote this." }
       - { label: "Card summary", name: summary, widget: text, hint: "One sentence shown on the /learn list. Keep under 160 characters." }
-      - { label: "Category", name: category, widget: select, options: ["DSCR basics", "Buying rentals", "Financing", "BRRRR", "Short-term rentals", "DFW market notes", "Property Taxes"] }
+      - { label: "Category", name: category, widget: select, options: ["DSCR basics", "Buying rentals", "Financing", "BRRRR", "Short-term rentals", "DFW market notes", "Property Taxes", "Local spotlight", "Deal stories"] }
       - { label: "Market", name: market, widget: select, options: [{ label: "Dallas-Fort Worth", value: dfw }, { label: "General (any market)", value: general }], default: dfw }
       - { label: "Publish date", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}" }
       - { label: "Last updated", name: updated, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, required: false, hint: "Set when you make a real content change." }

@@ -1,0 +1,39 @@
+{%- set LO = settings.lo -%}{%- set draft = settings.site.draft -%}{%- set ev = M.nextEvent or {} -%}
+{%- set local = [] -%}{%- set stories = [] -%}
+{%- for p in posts %}{% if p.data.market == marketKey %}{% if p.data.category == "Local spotlight" %}{% set local = (local.push(p), local) %}{% elif p.data.category == "Deal stories" %}{% set stories = (stories.push(p), stories) %}{% endif %}{% endif %}{% endfor %}
+<h2>Your {{ M.short }} lender</h2>
+<div class="tile" style="margin:0;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+  {% if LO.headshot %}<img src="{{ LO.headshot }}" alt="{{ LO.fullName }}" width="96" height="96" style="width:96px;height:96px;object-fit:cover;border-radius:50%">{% endif %}
+  <div style="flex:1 1 260px"><p style="margin:0 0 6px"><b>{{ LO.fullName }}</b>, {{ LO.title }}, NMLS #{{ LO.nmls }}, {{ LO.company }}</p>
+  <p style="margin:0 0 6px">{{ M.lenderLine }}</p>
+  <p style="margin:0">{% if LO.schedulingUrl %}<a href="{{ LO.schedulingUrl }}">Book a call</a> · {% endif %}<a href="/about/">About {{ LO.firstName }}</a></p></div>
+</div>
+
+{%- if local.length or draft %}
+<h2>Around {{ M.short }}</h2>
+{%- if local.length %}<div class="posts">{% for p in local.slice(0, 3) %}<a class="post" href="{{ p.url }}"><div class="in"><h3>{{ p.data.title }}</h3><p>{{ p.data.summary or p.data.answer }}</p></div></a>{% endfor %}</div>
+{%- else %}<p><span class="pend">[PENDING – Wade/Madison: local posts on restaurants, coffee shops, local businesses and growth. Choose "Local spotlight" in the blog editor and they show here.]</span></p>{% endif %}
+{%- endif %}
+
+{%- if stories.length or draft %}
+<h2>Deal stories</h2>
+{%- if stories.length %}<div class="posts">{% for p in stories.slice(0, 3) %}<a class="post" href="{{ p.url }}"><div class="in"><h3>{{ p.data.title }}</h3><p>{{ p.data.summary or p.data.answer }}</p></div></a>{% endfor %}</div>
+{%- else %}<p><span class="pend">[PENDING – Wade/Madison: first deal story. Choose "Deal stories" in the blog editor. Each one ends with an invite to the next local event.]</span></p>{% endif %}
+{%- endif %}
+
+{%- if ev.title or M.facebookGroupUrl or draft %}
+<h2>Meet other {{ M.short }} investors</h2>
+<div class="posts">
+  {%- if ev.title or draft %}<div class="tile" id="event" style="margin:0"><h3 style="margin-top:0">Next local event</h3>
+    {%- if ev.title %}<p><b>{{ ev.title }}</b><br>{{ ev.when }}{% if ev.place %}<br>{{ ev.place }}{% endif %}</p>{% if ev.url %}<a class="btn" href="{{ ev.url }}">Save my spot</a>{% endif %}
+    {%- else %}<p>Local investor meetups are planned. <span class="pend">[PENDING – Wade: first event name, date, place and sign-up link]</span></p>{% endif %}</div>{% endif %}
+  {%- if M.facebookGroupUrl or draft %}<div class="tile" style="margin:0"><h3 style="margin-top:0">{{ M.short }} Facebook group</h3>
+    {%- if M.facebookGroupUrl %}<p>A private group for {{ M.short }} investors.</p><a class="btn" href="{{ M.facebookGroupUrl }}" rel="noopener">Ask to join</a>
+    {%- else %}<p>A private group for {{ M.short }} investors. <span class="pend">[PENDING – Wade: {{ M.short }} Facebook group link]</span></p>{% endif %}</div>{% endif %}
+</div>
+{%- endif %}
+
+<div class="tile"><h2 style="margin-top:0;font-size:22px">Get the {{ M.short }} email</h2>
+  <p>Market notes, guides and local events for {{ M.short }} rental investors. Free.</p>
+  <a class="btn" href="/?market={{ marketKey }}&src={{ marketKey }}-newsletter#get-started">Sign up for {{ M.short }}</a>
+  {%- if draft %} <span class="note">Signups are tagged to this market, but nothing sends yet. [PENDING – Kit account and form connection]</span>{% endif %}</div>

@@ -34,7 +34,7 @@ layout: layouts/base.njk
   {%- if settings.site.draft %}<span class="note">New calculator. [PENDING – calc.js match] [PENDING – Nicole: review of the calculator and disclaimer]</span>{% endif %}
   <div class="rcf">
     <form id="rcf" novalidate autocomplete="off">
-      <p style="margin-top:0"><button type="button" class="btn alt" id="ex">Fill in a sample property</button> <span class="tip" style="display:inline">Fills everything except the rate.</span></p>
+      <p style="margin-top:0"><button type="button" class="btn alt" id="ex">Fill in a sample property</button> <span class="tip" style="display:inline">Fills everything except the rate. The sample assumes no HOA dues ($0).</span></p>
       <fieldset><legend>1. The property</legend>
         <div class="row2">
           <label class="f">Purchase price ($)<input type="text" inputmode="decimal" name="price" placeholder="e.g. 300,000"></label>
@@ -54,7 +54,7 @@ layout: layouts/base.njk
         <div class="row2">
           <label class="f">Property taxes, per year ($)<input type="text" inputmode="decimal" name="tax" placeholder="e.g. 6,000"><span class="tip">Include any MUD or PID. <a href="/learn/mud-and-pid-tax/">What are those?</a></span></label>
           <label class="f">Insurance, per year ($)<input type="text" inputmode="decimal" name="ins" placeholder="Fills from price"><span class="tip">Starts at 0.744% of the price until you type your own quote.</span></label>
-          <label class="f">HOA, per month ($)<input type="text" inputmode="decimal" name="hoa" placeholder="0"></label>
+          <label class="f">HOA, per month ($)<input type="text" inputmode="decimal" name="hoa" placeholder="Enter 0 if none"><span class="tip">Enter 0 if there's no HOA. Townhomes and condos often have dues.</span></label>
           <label class="f">Vacancy (% of rent)<input type="text" inputmode="decimal" name="vac" value="5"><span class="tip">Starting assumption</span></label>
           <label class="f">Maintenance (% of rent)<input type="text" inputmode="decimal" name="maint" placeholder="0"></label>
           <label class="f">Management (% of rent)<input type="text" inputmode="decimal" name="mgmt" placeholder="0"></label>
@@ -63,11 +63,12 @@ layout: layouts/base.njk
     </form>
     <div class="out" aria-live="polite">
       <h2>Your estimate</h2>
-      <div class="in" id="empty"><p style="margin:0">Enter the price, rent, taxes and your interest rate to see results.</p></div>
+      <div class="in" id="empty"><p style="margin:0" id="emptyT">Enter the price, rent, taxes, HOA and your interest rate to see results. If there's no HOA, enter 0.</p></div>
       <div id="res" hidden>
         <div class="in">
           <span class="tip" style="margin:0">Monthly cash flow</span>
           <div class="hero-n" id="cf"></div>
+          <p id="hoaNote" style="margin:6px 0 0;font-weight:500"></p>
           <div class="k">
             <div><b id="coc"></b><span>Cash-on-cash (yearly cash flow ÷ cash in)</span></div>
             <div><b id="cap"></b><span>Cap rate (yearly NOI ÷ price)</span></div>
@@ -108,23 +109,26 @@ layout: layouts/base.njk
   let insTouched = false;
   function run() {
     const g = k => num(f.elements[k].value), i = { term: Number(f.elements.term.value) };
-    for (const k of ["price", "rent", "rate", "tax", "ins"]) i[k] = g(k);
-    for (const k of ["closing", "rehab", "down", "hoa", "vac", "maint", "mgmt"]) i[k] = g(k) ?? 0;
+    for (const k of ["price", "rent", "rate", "tax", "ins", "hoa"]) i[k] = g(k);
+    for (const k of ["closing", "rehab", "down", "vac", "maint", "mgmt"]) i[k] = g(k) ?? 0;
     if (!insTouched) { f.elements.ins.value = i.price ? (Math.round(i.price * .744) / 100).toFixed(2) : ""; i.ins = g("ins"); }
     if (i.down === 100) i.rate = i.rate ?? 0;
-    const ok = i.price > 0 && i.rent > 0 && i.rate !== null && i.tax !== null && i.ins !== null && i.down <= 100;
+    const ok = i.price > 0 && i.rent > 0 && i.rate !== null && i.tax !== null && i.ins !== null && i.hoa !== null && i.down <= 100;
+    const needHoa = i.price > 0 && i.rent > 0 && i.rate !== null && i.tax !== null && i.hoa === null;
+    el("emptyT").innerHTML = needHoa ? "<b>One more number.</b> Enter the monthly HOA, or 0 if there isn't one." : "Enter the price, rent, taxes, HOA and your interest rate to see results. If there's no HOA, enter 0.";
     el("empty").hidden = ok; el("res").hidden = !ok; if (!ok) return;
     const o = calc(i);
+    el("hoaNote").textContent = i.hoa > 0 ? `Includes ${money(i.hoa)} a month in HOA dues.` : "No HOA dues included. You entered 0.";
     el("cf").textContent = money(o.cf); el("cf").classList.toggle("neg", Math.round(o.cf) < 0);
     el("coc").textContent = isFinite(o.coc) ? pct(o.coc) : "n/a"; el("cap").textContent = pct(o.cap); el("grm").textContent = o.grm.toFixed(1);
     el("one").textContent = pct(o.one, 2); el("oneT").textContent = "1% rule check: " + (o.one >= .01 ? "rent is 1% of price or more" : "rent is under 1% of price");
     el("dscr").textContent = isFinite(o.dscr) ? o.dscr.toFixed(2) : "No loan"; el("cash").textContent = money(o.cash);
-    el("rows").innerHTML = [["Rent", i.rent], ["Vacancy", -o.vac], ["Property taxes", -o.tax], ["Insurance", -o.ins], ["HOA", -i.hoa], ["Maintenance", -o.maint], ["Management", -o.mgmt], ["Principal and interest", -o.pi]]
-      .filter(x => x[1] !== 0).map(([t, v]) => `<tr><td>${t}</td><td>${money(v)}</td></tr>`).join("") + `<tr class="t"><td>Monthly cash flow</td><td>${money(o.cf)}</td></tr>`;
+    el("rows").innerHTML = [["Rent", i.rent], ["Vacancy", -o.vac], ["Property taxes", -o.tax], ["Insurance", -o.ins], ["HOA", -i.hoa || 0], ["Maintenance", -o.maint], ["Management", -o.mgmt], ["Principal and interest", -o.pi]]
+      .filter(x => x[1] !== 0 || x[0] === "HOA").map(([t, v]) => `<tr><td>${t}</td><td>${money(v)}</td></tr>`).join("") + `<tr class="t"><td>Monthly cash flow</td><td>${money(o.cf)}</td></tr>`;
   }
   f.addEventListener("input", e => { if (e.target.name === "ins") insTouched = e.target.value.trim() !== ""; run(); });
   f.addEventListener("submit", e => e.preventDefault());
-  el("ex").addEventListener("click", () => { const x = { price: "300000", rent: "2400", closing: "9000", rehab: "", down: "25", rate: "", tax: "6000", hoa: "", vac: "5", maint: "5", mgmt: "8" }; for (const k in x) f.elements[k].value = x[k]; insTouched = false; run(); f.elements.rate.focus(); });
+  el("ex").addEventListener("click", () => { const x = { price: "300000", rent: "2400", closing: "9000", rehab: "", down: "25", rate: "", tax: "6000", hoa: "0", vac: "5", maint: "5", mgmt: "8" }; for (const k in x) f.elements[k].value = x[k]; insTouched = false; run(); f.elements.rate.focus(); });
   window.__RCF = { calc }; run();
 })();
 </script>

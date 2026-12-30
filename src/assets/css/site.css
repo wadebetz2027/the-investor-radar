@@ -41,7 +41,7 @@ nav.main a.navcta{background:#fff;color:var(--dg);font:700 15.5px Poppins,sans-s
 .mnu li.soon{padding:10px 12px;font-size:13px;color:var(--mute);border-top:1px solid #e2ebe7;margin-top:4px}
 
 /* Page head */
-.page-head{background:var(--dg);color:#fff;padding:28px 0}
+.page-head{background:linear-gradient(90deg,rgba(13,46,34,.94) 0%,rgba(20,66,49,.86) 45%,rgba(33,98,73,.62) 100%),url(/assets/img/hero/dfw-skyline-illustration-1280.webp) 70% 45%/cover no-repeat var(--dg);color:#fff;padding:44px 0}
 .page-head h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(34px,6vw,52px);letter-spacing:.01em;line-height:1.05}
 .page-head p{max-width:42em;margin:0;font-size:18px}
 .band{padding:34px 0}
